@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>議會開會日程監督</title>
+<title>雙北市民監督站</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -83,6 +83,43 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 .dh b{font:800 clamp(22px,3vw,28px)/1.2 "Noto Serif TC",serif}
 .dh span{color:var(--mute);font-size:15px}
 .seats{display:flex;height:12px;border-radius:2px;overflow:hidden;flex:1 1 200px;max-width:360px;align-self:center}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.mc{background:var(--card);border-radius:6px;padding:16px;border-top:4px solid var(--pc)}
+.mc b{font:800 26px/1.1 "Noto Serif TC",serif;display:block}
+.mc .meta{color:var(--mute);font-size:14px;margin-top:6px}.mc a{color:var(--ink)}
+.mc .big{font:800 clamp(28px,5vw,36px)/1 "Noto Serif TC",serif;margin-top:12px}
+.mt{display:grid;gap:0;border-top:2px solid var(--ink)}
+.mt .r{display:grid;grid-template-columns:minmax(0,1.3fr) 7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:start}
+.mt .r.h{font-size:13px;font-weight:700;color:var(--mute);padding:6px 0}
+.mt h4{margin:0;font-size:16px}.mt p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.mt .f{font-weight:700;font-size:14px}
+.mt .lk{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.mt .lk a{color:var(--ink)}
+.yr{border-top:1px solid var(--rule)}.yr summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+.yr ol{list-style:none;margin:0 0 10px;padding:0}
+.yr li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:6px 0;font-size:15px}
+.yr li span{font-weight:700;white-space:nowrap}
+@media(max-width:600px){.mt .r{grid-template-columns:minmax(0,1fr)}.mt .r.h{display:none}.yr li{grid-template-columns:minmax(0,1fr);gap:0}}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:2px solid var(--ink);padding:10px max(5vw,16px) 0;max-width:1240px;margin:16px auto 0}
+.tabs button{flex:none;font:700 16px "Noto Sans TC";min-height:48px;padding:0 18px;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs button:focus-visible,.subtabs button:focus-visible{outline:3px solid var(--ly);outline-offset:-3px}
+.subtabs{display:flex;gap:6px;margin:6px 0 16px;padding-bottom:4px;overflow-x:auto;scrollbar-width:thin}
+.subtabs button{flex:none;font:500 15px "Noto Sans TC";min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.subtabs button[aria-selected=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink);font-weight:700}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.mtg{background:var(--card);border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.mtg h4{margin:0;font-size:17px}.mtg .who{font-size:13px;font-weight:700;color:var(--ly)}
+.mtg p{margin:4px 0 0;font-size:14px;color:var(--mute)}.mtg a{font-size:14px;color:var(--ink)}
+.warn{font-size:14px;background:var(--card);border-left:3px solid var(--ntp);padding:8px 12px;margin:0 0 14px}
+@media(prefers-reduced-motion:no-preference){.panel:not([hidden]){animation:fadein .18s ease-out}@keyframes fadein{from{opacity:0;transform:translateY(4px)}}}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+.stamp{margin:0;font-size:15px;background:var(--ink);color:var(--bg);display:inline-block;justify-self:start;padding:6px 12px;border-radius:4px}
+.today{border:2px solid var(--now);border-radius:6px;padding:10px 14px}
+.today b{color:var(--now)}.today ul{list-style:none;margin:6px 0 0;padding:0}
+.today li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;padding:4px 0;font-size:15px}
+.today li span{font-weight:700}.today a{color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}
+.mtg .last{display:block;font-size:13px;font-weight:700;margin-top:6px}
 .upd{display:inline-block;font-size:14px;font-weight:700;background:var(--card);border-radius:4px;padding:4px 10px;margin:10px 0 0}
 .clist{display:grid;gap:10px}
 .cc{background:var(--card);border-radius:6px;padding:12px 16px;border-left:4px solid var(--pc)}
@@ -109,28 +146,54 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 </style>
 </head>
 <body>
-<header class="band">
-  <h1>立法院、台北市議會、新北市議會：開會日程一頁看</h1>
-  <p class="lede">市民監督用。依官方公告與主要媒體報導整理三個機關的會期、重要議程和預算審查進度，每筆都附來源。列表可以篩選、搜尋，也可以加星號追蹤。</p>
-  <p class="asof" id="asof">資料整理至 2026 年 11 月 30 日</p>
-
-  <div class="gantt" aria-label="三機關會期條">
-    <div class="gwrap" id="gwrap">
-      <div class="months"><span></span><div class="mscale" id="mscale"></div></div>
-      <div id="rows"></div>
-    </div>
-    <div class="legend">
-      <span><s style="background:var(--ink)"></s>會期</span>
-      <span><s class="ext" style="background-image:repeating-linear-gradient(135deg,var(--ink) 0 4px,transparent 4px 8px);opacity:.55"></s>延會</span>
-      <span><s style="background:transparent;border:1px dashed var(--mute)"></s>停會</span>
-      <span>● 重要議程</span>
-      <span style="color:var(--now)">｜今天</span>
+<header class="band" style="padding-bottom:0">
+  <h1>雙北市民監督站：市長、議會、立法院</h1>
+  <p class="lede">依官方法規與主要媒體報導整理。分頁查看兩位市長要開的會、議會與立法院日程、你選區的議員紀錄；每筆都附原始連結和日期。</p>
+  <div class="topbar">
+    <p class="stamp">資料更新：<b>2026-11-30（週一）16:05</b> 台北時間</p>
+    <div class="today">
+      <b>今日市長動態・11/30</b>
+      <ul>
+        <li><span>08:00</span><div>蔣萬安選後回市府上班。<a href="https://www.ettoday.net/news/20261130/3280713.htm" target="_blank" rel="noopener">ETtoday 11/30 ↗</a></div></li>
+        <li><span>下午</span><div>蔣萬安在市政大樓主持<strong>道路交通安全會報</strong>，會前受訪表示「現在最重要就是回歸市政」。<a href="https://udn.com/news/story/125078/9911029" target="_blank" rel="noopener">聯合報 11/30 15:39 ↗</a></div></li>
+        <li><span>—</span><div>新北：侯友宜任期至 12/24，李四川 12/25 就職；今日未查到新北市長主持會議的報導。</div></li>
+      </ul>
     </div>
   </div>
-  <div class="next" id="next"></div>
 </header>
+<nav class="tabs" role="tablist" aria-label="主分頁">
+  <button role="tab" id="t-mayor" data-tab="mayor" aria-selected="true">雙首長會議</button>
+  <button role="tab" id="t-schedule" data-tab="schedule" aria-selected="false">議會・立院日程</button>
+  <button role="tab" id="t-district" data-tab="district" aria-selected="false">我的選區議員</button>
+  <button role="tab" id="t-sources" data-tab="sources" aria-selected="false">官方資料來源</button>
+</nav>
 
-<section class="band" id="my" style="padding-top:0">
+<section class="band panel" id="p-mayor" role="tabpanel" aria-labelledby="t-mayor">
+  <h2>兩位市長任期內要出席哪些會議？</h2>
+  <p class="lede" style="margin-top:0">任期 2026-12-25 至 2030-12-24。下表依法規與往例整理市長必須或固定出席的會議，可以點選每一項，看法規原文或去年實際開會的報導。</p>
+  <p class="upd">資料整理日：2026-11-30</p>
+  <div class="mgrid" id="mcards"></div>
+  <div class="seg" role="group" aria-label="市長" style="margin:18px 0 10px">
+    <button class="chip" data-m="tp" aria-pressed="true">蔣萬安（台北）</button>
+    <button class="chip" data-m="ntp" aria-pressed="false">李四川（新北）</button>
+  </div>
+  <nav class="subtabs scroll" role="tablist" aria-label="議題">
+    <button role="tab" data-sub="fixed" aria-selected="true">固定會議</button>
+    <button role="tab" data-sub="life" aria-selected="false">民生福利</button>
+    <button role="tab" data-sub="traffic" aria-selected="false">道路交通</button>
+    <button role="tab" data-sub="safety" aria-selected="false">治安防災</button>
+    <button role="tab" data-sub="housing" aria-selected="false">住宅都市</button>
+    <button role="tab" data-sub="budget" aria-selected="false">預算財政</button>
+    <button role="tab" data-sub="years" aria-selected="false">四年行事曆</button>
+  </nav>
+  <div id="sp-fixed" class="sp"><div id="mtable"></div></div>
+  <div id="sp-topic" class="sp" hidden></div>
+  <div id="sp-years" class="sp" hidden>
+    <p class="none" style="margin-top:0">依地方制度法「定期會每六個月開會一次」與預算期限推算。實際開議日以議會公告為準，點年份可展開。</p>
+    <div id="myears"></div>
+  </div>
+</section>
+<section class="band panel" id="p-district" role="tabpanel" aria-labelledby="t-district" hidden>
   <h2>我的選區議員：他們在審什麼案子？</h2>
   <p class="lede" style="margin-top:0">選你住的行政區，就會直接列出這一區第15屆議員（12月25日就職）在2025年底到2026年審過、提過、質詢過的案子。點任一筆紀錄，就會開啟那則報導或議案的原始網頁；每筆都標了發生日期、出處和發布日期。</p>
   <p class="upd" id="upd">資料整理日：2026-11-30（週一）</p>
@@ -165,9 +228,24 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
   ・沒有紀錄不代表議員沒做事，只是這次整理沒找到有指名他的報導。標「新人」的議員 12/25 才就職，還沒有審案紀錄。<br>
   ・這是 2026-11-30 的整理版本，不會自動更新。連結指向原始報導或官方頁面，網站改版時可能失效。</p>
 </section>
-
-<main class="band" style="padding-top:0">
-  <h2>日程表</h2>
+<main class="band panel" id="p-schedule" role="tabpanel" aria-labelledby="t-schedule" hidden>
+  <h2>會期一覽</h2>
+  <div class="gantt" aria-label="三機關會期條">
+    <div class="gwrap" id="gwrap">
+      <div class="months"><span></span><div class="mscale" id="mscale"></div></div>
+      <div id="rows"></div>
+    </div>
+    <div class="legend">
+      <span><s style="background:var(--ink)"></s>會期</span>
+      <span><s class="ext" style="background-image:repeating-linear-gradient(135deg,var(--ink) 0 4px,transparent 4px 8px);opacity:.55"></s>延會</span>
+      <span><s style="background:transparent;border:1px dashed var(--mute)"></s>停會</span>
+      <span>● 重要議程</span>
+      <span style="color:var(--now)">｜今天</span>
+    </div>
+  </div>
+  <div class="next" id="next"></div>
+  <h2 style="margin-top:32px">日程表</h2>
+  
   <div class="bar-f" role="group" aria-label="篩選">
     <button class="chip" data-f="all" aria-pressed="true">全部</button>
     <button class="chip" data-f="ly" aria-pressed="false">立法院</button>
@@ -180,8 +258,7 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
   <div id="list"></div>
   <p class="note">狀態標示：<b>已完成</b>＝已發生並有報導；<b>已排定</b>＝議會或院會已決議；<b>依法/慣例</b>＝依法規或往例推估，尚待官方公告。日期以各機關議事日程為準，臨時會可能隨時加開。</p>
 </main>
-
-<section class="band">
+<section class="band panel" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
   <h2>官方資料來源</h2>
   <p class="upd">連結檢查日：2026-11-30</p>
   <div class="tools">
@@ -220,6 +297,9 @@ const E=[
 ["tp","2026-08-28",null,"市長專案報告","高齡居住、社宅輪候、韌性防災等專案。","done","https://more-news.tw/705468/"],
 ["tp","2026-10-14",null,"本屆最後一場市政總質詢","","done","https://rise-mediacorp.com/archives/144736"],
 ["tp","2026-10-27",null,"大會通過116年度總預算","歲出刪減5,600萬元，通過後為2,388.84億元；115年度第二次追加減預算也照案通過。","done","https://news.ltn.com.tw/news/politics/breakingnews/5620736"],
+["tp","2026-11-30",null,"市長主持道路交通安全會報","選後回歸市政第一天的會議。","done","https://udn.com/news/story/125078/9911029"],
+["tp","2026-12-25",null,"市長蔣萬安連任宣誓就職","第二任期至2030-12-24。","est","https://news.tvbs.com.tw/politics/4055050"],
+["ntp","2026-12-25",null,"新任市長李四川宣誓就職","接任侯友宜，任期至2030-12-24。","est","https://www.cna.com.tw/news/aipl/202611280244.aspx"],
 ["tp","2026-12-25",null,"第15屆市議員宣誓就職、選出正副議長","議員依法在上屆任期屆滿日就職，正副議長往例同日選出。新科議會：國民黨28、民進黨23、民眾黨6，無單一政黨過半（31席）。","est","https://zh.wikipedia.org/zh-tw/%E8%87%BA%E5%8C%97%E5%B8%82%E8%AD%B0%E5%93%A1%E5%88%97%E8%A1%A8"],
 ["ntp","2026-06-08",null,"第7次定期會最後一天","民進黨團提案加開臨時會，國民黨團退席，人數不足未能表決。","done","https://www.cna.com.tw/news/aloc/202606080321.aspx"],
 ["ntp","2026-07-30",null,"第4屆第8次定期會：市長施政報告","侯友宜任內最後一次施政報告。","done","https://news.ltn.com.tw/news/NewTaipei/breakingnews/5523050"],
@@ -457,6 +537,139 @@ document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",(
 area.addEventListener("change",showD);
 let keep=null;try{const s=JSON.parse(localStorage.getItem("civicArea")||"null");if(s&&s.c===city)keep=s.i}catch(_){}
 setCity(city,keep);
+/* ===== 市長會議 ===== */
+{
+const L={
+ dz48:["地方制度法 第48條（施政報告、質詢）","https://laws.gov.taipei/law/Interpretation/RelatedLaw/FE239595"],
+ dz:["地方制度法全文（第34、40、42、49條）","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0040003"],
+ tpmr:["臺北市政府市政會議議事規則","https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL019290"],
+ ntpmr:["聯合報 2026-07-29：新北第800次市政會議","https://udn.com/news/story/124652/9657483"],
+ eyr:["行政院會議議事規則","https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0020046"],
+ ey1015:["行政院 2026-10-15 第4025次會議 院長提示（提到蔣市長在院會發言）","https://www.ey.gov.tw/Page/AE4885326ADF43DD?M=S&PS=200&page=1"],
+ tp0716:["台北市政府 2026-07-16 施政報告","https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=1BF5449E43B9A2BD"],
+ tp0812:["2026-08-12 北市總預算報告","https://n.yam.com/Article/20260812810873"],
+ tp0828:["2026-08-28 北市專案報告","https://more-news.tw/705468/"],
+ tp1014:["2026-10-14 北市最後一場總質詢","https://rise-mediacorp.com/archives/144736"],
+ ntp0730:["2026-07-30 新北施政報告","https://news.ltn.com.tw/news/NewTaipei/breakingnews/5523050"],
+ ntp0917:["2026-09-17 新北總預算報告","https://www.storm.mg/article/11165601"],
+ ntp0831:["2026-08-31 新北總質詢","https://www.taiwanhot.net/news/1146657/%E6%96%B0%E5%8C%97%E8%AD%B0%E6%9C%83%E5%B8%82%E6%94%BF%E7%B8%BD%E8%B3%AA%E8%A9%A2+%E8%AD%B0%E5%93%A1%E6%8A%B1%E5%B1%88%E7%B5%B1%E7%B1%8C%E5%88%86%E9%85%8D%E7%A8%85%E6%AC%BE%E4%BA%BA%E5%9D%87%E9%A0%90%E7%AE%97%E5%A2%8A%E5%BA%95"],
+ ntpvod:["新北市議會審查會日程表","https://vod.ntp.gov.tw/ExamVOD/front/sessionagenda"],
+ tvbs22:["TVBS 2022-12-25：22縣市首長就任後選正副議長","https://news.tvbs.com.tw/politics/1999981"],
+ tpwin:["TVBS：台北市長開票結果","https://news.tvbs.com.tw/politics/4055050"],
+ ntpwin:["中央社：新北市長開票結果","https://www.cna.com.tw/news/aipl/202611280244.aspx"]
+};
+const M={
+ tp:{n:"蔣萬安",city:"台北市長",p:"國民黨",pc:"#2b5aa8",v:"781,312 票（53.72%）連任",src:"tpwin"},
+ ntp:{n:"李四川",city:"新北市長",p:"國民黨",pc:"#2b5aa8",v:"1,120,555 票（51.21%）當選",src:"ntpwin"}
+};
+/* [會議, 說明, 頻率, 任期內次數（推算）, 法規/依據鍵[], 去年實例鍵{tp:[],ntp:[]}] */
+const MT=[
+ ["宣誓就職","2026-12-25 與新科議員同日。","一次","1",["tvbs22"],{tp:[],ntp:[]}],
+ ["市政會議（主持）","市府最高決策會議：施政計畫、預算、送議會的議案都要先經市政會議決定。","每週一次","約200場",[],{tp:["tpmr"],ntp:["ntpmr"]}],
+ ["議會定期會：施政報告","定期會開會時市長應提出施政報告。","每6個月一次","8次",["dz48"],{tp:["tp0716"],ntp:["ntp0730"]}],
+ ["議會定期會：施政總質詢","議員對市長的施政總質詢，市長率局處首長備詢。","每次定期會","8輪（每輪多天）",["dz48"],{tp:["tp1014"],ntp:["ntp0831"]}],
+ ["總預算案報告","下年度總預算須在會計年度開始前3個月送議會，市長到議會報告。","每年一次（約8–9月）","4次（117–120年度）",["dz"],{tp:["tp0812"],ntp:["ntp0917"]}],
+ ["議會邀請列席說明／專案報告","大會對特定事項需要了解時，可邀請市長列席說明。","不定期","依議會決議",["dz"],{tp:["tp0828"],ntp:[]}],
+ ["臨時會","市長可請求召開，議員三分之一以上也可請求。審預算來不及時常加開。","不定期","依需要",["dz"],{tp:[],ntp:["ntpvod"]}],
+ ["行政院會議（列席）","議事規則所列的出席人員不含市長，但依慣例六都會派市長或副市長列席。","每週一次","不固定（可派副市長）",["eyr","ey1015"],{tp:["ey1015"],ntp:[]}]
+];
+let cur="tp";
+const a=k=>`<a href="${L[k][1]}" target="_blank" rel="noopener">${esc(L[k][0])} ↗</a>`;
+document.getElementById("mcards").innerHTML=Object.entries(M).map(([k,m])=>`<div class="mc" style="--pc:${m.pc}"><span class="meta">${m.city}・${m.p}</span><b>${m.n}</b><div class="meta">${esc(m.v)}・<a href="${L[m.src][1]}" target="_blank" rel="noopener">開票結果 ↗</a></div><div class="big" id="cd-${k}"></div><div class="meta">任期：2026-12-25 至 2030-12-24</div></div>`).join("");
+const t0=new Date(2026,11,25),t1=new Date(2030,11,24);
+for(const k of Object.keys(M)){const el=document.getElementById("cd-"+k);
+ el.textContent=today<t0?`${Math.round((t0-today)/864e5)} 天後就職`:today<=t1?`任期剩 ${Math.round((t1-today)/864e5)} 天`:"任期已結束"}
+function drawM(){
+ document.getElementById("mtable").innerHTML=`<div class="mt"><div class="r h"><div>會議</div><div>頻率／任期內</div><div>依據與去年實例（可點）</div></div>`+
+ MT.map(r=>`<div class="r"><div><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p></div><div><div class="f">${esc(r[2])}</div><p>${esc(r[3])}</p></div><div class="lk">${r[4].map(a).join("")}${(r[5][cur]||[]).map(a).join("")}</div></div>`).join("")+`</div>`;
+}
+document.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>{cur=b.dataset.m;document.querySelectorAll("[data-m]").forEach(x=>x.setAttribute("aria-pressed",x===b));drawM();drawT()}));
+drawM();
+/* ===== 議題分頁 ===== */
+Object.assign(L,{
+ tpdao:["臺北市道路交通安全會報設置要點（召集人由市長兼任）","https://laws.gov.taipei/Law/LawSearch/LawArticleContent/FL012533"],
+ tpdis:["臺北市災害防救會報設置要點（每三個月開會）","https://laws.gov.taipei/law/LawSearch/LawExport/FL019490?type=0"],
+ tpland:["臺北市國土計畫審議會設置要點","https://laws.gov.taipei/law/LawSearch/LawPrint/FL097474?type=0"],
+ tporg:["臺北市政府組織自治條例","https://laws.gov.taipei/law/LawSearch/LawPrint/FL023322?type=2"],
+ ntpdao:["新北市警察局刊物：2025-11-11 市長主持市府道安會報","https://www.police.ntpc.gov.tw/dl-39745-0e947483-7214-4bc4-a5c4-4084be2527d0.html"],
+ ntpc6:["自由時報 2026-06-09：新北6月治安會報","https://news.ltn.com.tw/amp/news/NewTaipei/breakingnews/5466032"],
+ ntpc8:["聯合報 2026-08-11：新北8月治安會報","https://udn.com/news/story/6656/9683883"],
+ ntptr:["風傳媒 2026-04-22：新北市政會議交通專題報告","https://www.storm.mg/article/11123979"],
+ ntphs:["經濟日報：新北市政會議 社宅與城鄉治理","https://money.udn.com/money/story/7307/9442977"],
+ ntplunch:["聯合報 2026-05-27：新北總質詢 免費營養午餐配套","https://udn.com/news/story/6885/9528926"],
+ ntpzh:["聯合報 2026-08-03：中和行動治理座談","https://udn.com/news/story/6656/9667451"],
+ ntp0730b:["風傳媒 2026-07-30：侯友宜最後一次施政報告","https://www.storm.mg/article/11152973"],
+ ntpdis:["ETtoday 2026-07-15：新北災害管理國際研討會","https://www.ettoday.net/news/20260715/3201810.htm"],
+ tplunch:["聯合報 2026-05-06：北市追加預算報告","https://udn.com/news/story/7323/9485840"],
+ tpwork:["風傳媒：北市市政會議拍板育兒減工時","https://www.storm.mg/keyword/%E5%B8%82%E6%94%BF%E6%9C%83%E8%AD%B0"],
+ tpoil:["遠見（中央社）2026-08-20：議會專案報告中聯油品事件","https://www.gvm.com.tw/article/132429"],
+ tpxinyi:["中央社 2026-08-30：信義線東延段通車","https://cna.com.tw/news/aloc/202608300078.aspx"],
+ tpwenhu:["新頭殼 2026-06-02：文湖線導入AI","https://newtalk.tw/news/view/2026-06-02/1038848"],
+ tpdao1130:["聯合報 2026-11-30：蔣萬安主持道安會報","https://udn.com/news/story/125078/9911029"],
+ ntpsc:["聯合報 2026-07-27：中和盛昌段青年社宅開工","https://udn.com/news/story/7241/9653276"],
+ tpbud:["自由時報 2026-10-27：北市116年度總預算通過","https://news.ltn.com.tw/news/politics/breakingnews/5620736"]
+});
+/* 每個議題：會議 [名稱, 誰主持/頻率, 說明, 依據鍵] ；議程 [日期, 內容, 來源鍵] */
+const TP={
+ life:{tp:{m:[["市政會議","市長主持・每週","福利政策（托育、營養午餐、敬老卡）都在這裡拍板。","tpmr","2026-02-25（育兒減工時）"],["議會專案報告","議會邀請・不定期","重大民生事件（例如食安）市長到議會報告。","dz","2026-08-28"]],
+  a:[["2026-02-25","市政會議拍板育兒減工時：12歲以下子女家長每天減1小時，減少的薪資由市府補助八成。","tpwork"],["2026-05-06","議會追加預算報告：9月起國中小免費營養午餐，編列9.35億元。","tplunch"],["2026-08-20","議會專案報告中聯油品事件的緊急應變。","tpoil"],["2026-08-28","議會專案報告：高齡居住、社宅輪候等。","tp0828"]]},
+  ntp:{m:[["市政會議","市長主持・每週","局處專題報告與政策拍板。","ntpmr","2026-07-29（第800次）"],["行動治理座談","市長到各區・不定期","與里長面對面處理地方民生建設。","ntpzh","2026-08-03（中和）"]],
+  a:[["2026-05-27","議會總質詢：免費營養午餐上路，市府宣布加發導師午餐指導費等配套，估增4億元。","ntplunch"],["2026-07-30","施政報告：醫療長照大樓、遠距醫療、心理衛生中心等成果。","ntp0730b"]]}},
+ traffic:{tp:{m:[["道路交通安全會報","市長擔任召集人","評估交通安全狀況、審議道安執行計畫；交通、警察、工務、捷運等局處參加。","tpdao","2026-11-30（今天下午）"],["行政院會議","列席・每週","跨縣市交通建設（如松山機場遷建）在此與中央討論。","ey1015","2026-10-15"]],
+  a:[["2026-06-02","議會總質詢前說明：文湖線導入AI今年啟動、明年完成；2036年全面更新。","tpwenhu"],["2026-08-20","議會專案報告前宣布信義線東延段8月30日通車。","tpoil"],["2026-08-30","信義線東延段「廣慈/奉天宮站」通車。","tpxinyi"],["2026-10-15","行政院會議中提出松山機場遷建議題。","ey1015"],["2026-11-30","選後回歸市政第一天，下午主持道路交通安全會報。","tpdao1130"]]},
+  ntp:{m:[["市府道安會報","市長主持","大型活動交通維持、道路安全措施。","ntpdao","2025-11-11"],["市政會議交通專題","市長主持","交通局向市長報告路網與人本交通政策。","ntptr","2026-04-22"]],
+  a:[["2025-11-11","道安會報：要求交通、警察、觀旅局規劃耶誕城交通維持計畫。","ntpdao"],["2026-04-22","市政會議交通專題報告：高快速道路網、低碳運具、人本交通。","ntptr"],["2026-07-30","施政報告：三鶯線8/1起延長營運至上午8時到晚間10時。","ntp0730b"],["2026-08-03","中和行動治理座談：萬大中和線第一期預計2027年底完工，年底前完成連城路路面復舊。","ntpzh"]]}},
+ safety:{tp:{m:[["災害防救會報","市長擔任召集人・每三個月","核定災害防救計畫、緊急應變措施；必要時召開臨時會議。","tpdis","未查到公開的開會日期"]],
+  a:[["2026-08-28","議會專案報告：韌性防災。","tp0828"]]},
+  ntp:{m:[["治安會報","市長主持・每月","詐騙攔阻、毒駕、青少年安全等跨局處治安工作。","ntpc8","2026-08-11（8月份）"]],
+  a:[["2026-06-09","6月治安會報：要求跨局處查察醫美偷拍與毒駕。","ntpc6"],["2026-07-15","出席新北市災害管理國際研討會，主題為韌性城市。","ntpdis"],["2026-08-11","8月治安會報：選前查賄制暴、查緝毒品與毒駕。","ntpc8"]]}},
+ housing:{tp:{m:[["國土計畫審議會","市長或指派副市長擔任召集人","審議國土計畫、土地使用。","tpland","未查到公開的開會日期"],["都市計畫委員會","市府一級機關","都市計畫變更審議（由市府組織自治條例設置）。","tporg","未查到公開的開會日期"]],
+  a:[["2026-08-28","議會專案報告：社宅輪候、高齡居住。","tp0828"]]},
+  ntp:{m:[["社宅開工與視察","市長主持","社會住宅興建進度與招租政策。","ntpsc","2026-07-27（中和盛昌段開工）"],["行動治理座談","市長到各區","重劃區、社宅、道路工程的在地協調。","ntpzh","2026-08-03（中和）"]],
+  a:[["2026-07-27","主持中和盛昌段青年社宅開工：605戶，預計120年完工；新北社宅目標4.1萬戶。","ntpsc"],["2026-08-03","中和行動治理：交接清冊移交下任市長。","ntpzh"]]}},
+ budget:{tp:{m:[["總預算案報告","議會・每年約8–9月","下年度總預算送議會並報告。","dz","2026-08-12"],["追加減預算報告","議會・視需要","年度中追加預算。","tplunch","2026-05-06"]],
+  a:[["2026-05-06","報告115年度第一次追加減預算：債務餘額預計降至468億元。","tplunch"],["2026-08-12","報告116年度總預算：歲入2,382億、歲出2,389億。","tp0812"],["2026-10-27","議會通過116年度總預算，刪減5,600萬元。","tpbud"]]},
+  ntp:{m:[["總預算案報告","議會・每年約8–9月","下年度總預算送議會並報告。","dz","2026-09-17"],["審查委員會","議員逐局處審查","市府局處首長列席。","ntpvod","2026-09-18 起"]],
+  a:[["2026-09-17","報告116年度總預算：歲入2,568.48億、歲出2,701.48億。","ntp0917"],["2026-09-18","各審查委員會開始逐局處審預算。","ntpvod"]]}}
+};
+let sub="fixed";
+function drawT(){
+ const box=document.getElementById("sp-topic");
+ if(!TP[sub])return;
+ const d=TP[sub][cur];
+ const note=cur==="ntp"?`<p class="warn">新北以下是侯友宜任內的開會方式與議程，李四川 12/25 上任後可能調整。</p>`:"";
+ box.innerHTML=note+`<div class="tp-grid"><div><h3 class="sub" style="margin-top:0">${M[cur].n}要開的會</h3>${d.m.map(x=>`<div class="mtg"><span class="who">${esc(x[1])}</span><h4>${esc(x[0])}</h4><p>${esc(x[2])}</p><span class="last">最近一次：${esc(x[4]||"未查到")}</span><a href="${L[x[3]][1]}" target="_blank" rel="noopener">依據：${esc(L[x[3]][0])} ↗</a></div>`).join("")}</div>
+ <div><h3 class="sub" style="margin-top:0">2025–2026 實際議程</h3><ol class="rec">${d.a.slice().sort((p,q)=>p[0]<q[0]?1:-1).map(x=>`<li><time>${esc(x[0])}</time><div><a class="ra" href="${L[x[2]][1]}" target="_blank" rel="noopener">${esc(x[1])}</a><span class="s">出處：<a href="${L[x[2]][1]}" target="_blank" rel="noopener">${esc(L[x[2]][0])}</a> ↗</span></div></li>`).join("")}</ol></div></div>`;
+}
+function showSub(s){sub=s;
+ document.querySelectorAll("[data-sub]").forEach(b=>b.setAttribute("aria-selected",b.dataset.sub===s));
+ document.getElementById("sp-fixed").hidden=s!=="fixed";document.getElementById("sp-years").hidden=s!=="years";
+ document.getElementById("sp-topic").hidden=!TP[s];drawT()}
+document.querySelectorAll("[data-sub]").forEach(b=>b.addEventListener("click",()=>showSub(b.dataset.sub)));
+/* ===== 主分頁 ===== */
+const TABS=["mayor","schedule","district","sources"];
+function showTab(t,push){if(!TABS.includes(t))t="mayor";
+ TABS.forEach(x=>{document.getElementById("p-"+x).hidden=x!==t;document.getElementById("t-"+x).setAttribute("aria-selected",x===t)});
+ if(push){try{history.replaceState(null,"","#"+t)}catch(_){}}}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab,true)));
+document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+ const i=TABS.findIndex(x=>document.getElementById("t-"+x).getAttribute("aria-selected")==="true");
+ const n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length];showTab(n,true);document.getElementById("t-"+n).focus()});
+addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1)||"mayor");
+/* 四年行事曆 */
+const yrs=[2027,2028,2029,2030];
+const roc=y=>y-1911;
+document.getElementById("myears").innerHTML=`<details class="yr" open><summary>2026 年 12 月</summary><ol><li><span>12/25</span><div>兩位市長宣誓就職；同日新科議員就職、選正副議長。</div></li><li><span>就職後每週</span><div>主持市政會議；列席行政院會議（或派副市長）。</div></li></ol></details>`+
+ yrs.map(y=>`<details class="yr"${y===2027?" open":""}><summary>${y} 年（民國${roc(y)}年）</summary><ol>
+ <li><span>全年每週</span><div>市政會議、行政院會議。</div></li>
+ <li><span>上半年</span><div>議會第${(y-2027)*2+1}次定期會：施政報告、施政總質詢（會期最長70天）。</div></li>
+ <li><span>約8–9月</span><div>${roc(y)+1}年度總預算案送議會（最晚9月30日前），市長到議會報告。</div></li>
+ <li><span>下半年</span><div>議會第${(y-2027)*2+2}次定期會：施政報告、施政總質詢；委員會逐局處審預算，可延長會期10天。</div></li>
+ <li><span>12月1日前</span><div>議會應審完${roc(y)+1}年度總預算；來不及常加開臨時會。</div></li>
+ ${y===2030?`<li><span>11月</span><div>下屆地方選舉；12/24 任期屆滿。</div></li>`:""}
+ </ol></details>`).join("");
+}
 }
 </script>
 </body>

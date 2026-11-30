@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>議會開會日程監督</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 公報式、冷靜、可查證；市民打開就知道「誰、哪天、在開什麼」
+   IDEA: 議事日程公報 + 會期甘特條，像議會公布欄
+   PICTURE: 頂部三機關會期條（2026/7–2027/1），今日紅線貫穿
+   COLOUR and TYPE: 白紙黑字，三機關各一色；Noto Serif TC 標題 + Noto Sans TC
+   LAYOUT: 標題 → 會期條 → 篩選 → 大時間列表 → 監督工具 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1316);--ink:light-dark(#15181c,#e8ecef);--mute:light-dark(#5b636b,#9aa5ae);
+--rule:light-dark(#e3e6e9,#263038);--card:light-dark(#f6f7f8,#151b20);
+--ly:light-dark(#1d4f91,#6ea2e6);--tp:light-dark(#0b6e63,#4cc3b2);--ntp:light-dark(#a8460f,#f09a5e);--now:#d7261e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+.lede{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.asof{font-size:14px;color:var(--mute);margin-top:6px}
+/* gantt */
+.gantt{margin-top:26px;border-top:2px solid var(--ink);padding-top:10px}
+.months{display:grid;grid-template-columns:7.5em minmax(0,1fr);font-size:13px;color:var(--mute)}
+.mscale{position:relative;height:20px}.mscale span{position:absolute;top:0;white-space:nowrap}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;border-bottom:1px solid var(--rule);min-height:64px}
+.row b{font-size:15px}
+.track{position:relative;height:64px}
+.bar{position:absolute;top:22px;height:20px;border-radius:3px}
+.bar.ext{background-image:repeating-linear-gradient(135deg,currentColor 0 4px,transparent 4px 8px)!important;opacity:.55}
+.bar.gap{background:var(--bg)!important;top:20px;height:24px;border:1px dashed var(--mute)}
+.pin{position:absolute;top:14px;width:2px;height:36px}
+.pin i{position:absolute;top:-2px;left:-4px;width:10px;height:10px;border-radius:50%;background:inherit}
+.nowline{position:absolute;top:-24px;bottom:0;width:2px;background:var(--now);pointer-events:none}
+.nowline em{position:absolute;top:0;left:5px;font:700 12px/1 "Noto Sans TC";color:var(--now);font-style:normal;white-space:nowrap}
+.gwrap{position:relative}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend s{display:inline-block;width:22px;height:10px;vertical-align:middle;margin-right:6px;text-decoration:none;background:var(--mute)}
+/* next up */
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:22px}
+.nx{background:var(--card);border-radius:6px;padding:14px 16px}
+.nx .d{font:800 clamp(28px,4vw,36px)/1 "Noto Serif TC",serif}
+.nx .c{font-size:14px;color:var(--mute);margin-top:6px}
+/* filters */
+.bar-f{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chip{font:500 15px "Noto Sans TC";min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,input:focus-visible,a:focus-visible,.star:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
+input[type=search]{font:16px "Noto Sans TC";min-height:44px;padding:0 14px;border:1.5px solid var(--rule);border-radius:22px;background:transparent;color:var(--ink);flex:1 1 200px}
+/* list */
+.mon{font:700 15px "Noto Sans TC";color:var(--mute);border-bottom:2px solid var(--ink);padding:18px 0 6px}
+.ev{display:grid;grid-template-columns:6.2em minmax(0,1fr) 44px;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.ev .t{font:800 26px/1.1 "Noto Serif TC",serif;white-space:nowrap}
+.ev .t small{display:block;font:400 13px "Noto Sans TC";color:var(--mute);margin-top:4px}
+.ev h3{font-size:17px;margin:0 0 4px;line-height:1.4}
+.ev p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:3px;color:#fff;margin-right:6px;vertical-align:2px}
+.st{font-size:13px;font-weight:500;border:1px solid var(--rule);border-radius:3px;padding:0 6px;color:var(--mute);white-space:nowrap}
+.st.done{color:var(--tp)}.st.plan{color:var(--ly)}.st.est{color:var(--ntp)}
+.ev a.src{font-size:13px;color:var(--mute)}
+.ev.past{opacity:.62}
+.star{width:44px;height:44px;border:0;background:transparent;font-size:22px;color:var(--mute);cursor:pointer;border-radius:50%}
+.star[aria-pressed=true]{color:#d99a00}
+.empty{padding:30px 0;color:var(--mute)}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.tl{border-top:3px solid var(--c);background:var(--card);padding:14px 16px;border-radius:0 0 6px 6px}
+.tl h3{margin:0 0 6px;font-size:17px}.tl ul{margin:0;padding-left:1.1em}.tl li{margin:4px 0}
+.tl a{color:var(--ink)}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--rule);padding-left:12px;margin-top:18px;max-width:75ch}
+.pick{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0 18px}
+.seg{display:flex;gap:8px}
+.sel{display:flex;align-items:center;gap:10px;font-weight:500}
+select{font:16px "Noto Sans TC";min-height:44px;padding:0 12px;border:1.5px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink)}
+select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+.dh b{font:800 clamp(22px,3vw,28px)/1.2 "Noto Serif TC",serif}
+.dh span{color:var(--mute);font-size:15px}
+.seats{display:flex;height:12px;border-radius:2px;overflow:hidden;flex:1 1 200px;max-width:360px;align-self:center}
+.upd{display:inline-block;font-size:14px;font-weight:700;background:var(--card);border-radius:4px;padding:4px 10px;margin:10px 0 0}
+.clist{display:grid;gap:10px}
+.cc{background:var(--card);border-radius:6px;padding:12px 16px;border-left:4px solid var(--pc)}
+.cc h3{margin:0;font-size:19px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.cc h3 small{font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap}
+.badge{font-size:12px;font-weight:700;border-radius:3px;padding:1px 6px;background:var(--bg);border:1px solid var(--rule);color:var(--mute)}
+.rec{list-style:none;margin:8px 0 0;padding:0}
+.rec li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.rec time{font-weight:700;font-size:14px;white-space:nowrap}
+.rec .k{font-size:12px;font-weight:700;color:var(--pc,var(--ly));margin-right:6px}
+.rec .s{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.ra{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}.ra:hover{text-decoration-color:currentColor}
+.rec .s a{color:var(--mute)}
+.mlinks{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px!important;font-size:14px}.mlinks a{color:var(--ink);min-height:32px;display:inline-flex;align-items:center}
+.none{color:var(--mute);font-size:14px;margin:6px 0 0}
+.sub{font:800 21px/1.3 "Noto Serif TC",serif;margin:28px 0 4px}
+.rec.city li{border-top:1px solid var(--rule)}
+@media(max-width:600px){.rec li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.how{margin-top:18px;background:var(--card);border-radius:6px;padding:12px 16px}
+.how summary{cursor:pointer;font-weight:700;min-height:28px}
+.how li{margin:6px 0}
+@media(max-width:600px){.months,.row{grid-template-columns:4.6em minmax(0,1fr)}.row b{font-size:13px}.ev{grid-template-columns:4.8em minmax(0,1fr) 44px;gap:10px}.ev .t{font-size:21px}}
+@media(prefers-reduced-motion:no-preference){.nowline{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>立法院、台北市議會、新北市議會：開會日程一頁看</h1>
+  <p class="lede">市民監督用。依官方公告與主要媒體報導整理三個機關的會期、重要議程和預算審查進度，每筆都附來源。列表可以篩選、搜尋，也可以加星號追蹤。</p>
+  <p class="asof" id="asof">資料整理至 2026 年 11 月 30 日</p>
+
+  <div class="gantt" aria-label="三機關會期條">
+    <div class="gwrap" id="gwrap">
+      <div class="months"><span></span><div class="mscale" id="mscale"></div></div>
+      <div id="rows"></div>
+    </div>
+    <div class="legend">
+      <span><s style="background:var(--ink)"></s>會期</span>
+      <span><s class="ext" style="background-image:repeating-linear-gradient(135deg,var(--ink) 0 4px,transparent 4px 8px);opacity:.55"></s>延會</span>
+      <span><s style="background:transparent;border:1px dashed var(--mute)"></s>停會</span>
+      <span>● 重要議程</span>
+      <span style="color:var(--now)">｜今天</span>
+    </div>
+  </div>
+  <div class="next" id="next"></div>
+</header>
+
+<section class="band" id="my" style="padding-top:0">
+  <h2>我的選區議員：他們在審什麼案子？</h2>
+  <p class="lede" style="margin-top:0">選你住的行政區，就會直接列出這一區第15屆議員（12月25日就職）在2025年底到2026年審過、提過、質詢過的案子。點任一筆紀錄，就會開啟那則報導或議案的原始網頁；每筆都標了發生日期、出處和發布日期。</p>
+  <p class="upd" id="upd">資料整理日：2026-11-30（週一）</p>
+  <div class="pick">
+    <div class="seg" role="group" aria-label="城市">
+      <button class="chip" data-city="tp" aria-pressed="true">台北市</button>
+      <button class="chip" data-city="ntp" aria-pressed="false">新北市</button>
+    </div>
+    <label class="sel"><span>我住在</span><select id="area" aria-label="行政區"></select></label>
+  </div>
+  <div id="dhead"></div>
+  <div class="seg" role="group" aria-label="顯示" style="margin-bottom:12px">
+    <button class="chip" data-show="all" aria-pressed="true">全部議員</button>
+    <button class="chip" data-show="rec" aria-pressed="false">只看有紀錄的</button>
+  </div>
+  <div class="clist" id="cgrid"></div>
+  <h3 class="sub" id="cityh"></h3>
+  <ol class="rec city" id="cityrec"></ol>
+  <details class="how">
+    <summary>怎麼看一位議員有沒有認真審案？</summary>
+    <ol>
+      <li><b>看提案：</b>是具體要求市府做某件事（例如「兩週內回覆」「下次定期會前提出報告」），還是只有空泛的建議。</li>
+      <li><b>看委員會：</b>總預算是在委員會逐項審的。擔任召集人的議員決定暫擱或刪減哪些預算，影響最大。</li>
+      <li><b>看質詢：</b>有沒有追問數字、要求書面報告，並設定期限。</li>
+      <li><b>看表決：</b>例如北市二備金表決、新北臨時會提案表決時，議員有沒有在場、投了什麼。</li>
+      <li><b>追後續：</b>他要求的事，市府後來有沒有辦。</li>
+    </ol>
+  </details>
+  <p class="note">怎麼讀這份資料：<br>
+  ・名單依 11/29 開票結果整理，請以中選會公告為準。台北和新北各有一位「張志豪」，是不同的人。<br>
+  ・紀錄取自 2025 年 12 月到 2026 年 10 月的新聞報導，以及報導者觀測站整理的議會議案。只標月份的，代表來源只寫到月份。<br>
+  ・沒有紀錄不代表議員沒做事，只是這次整理沒找到有指名他的報導。標「新人」的議員 12/25 才就職，還沒有審案紀錄。<br>
+  ・這是 2026-11-30 的整理版本，不會自動更新。連結指向原始報導或官方頁面，網站改版時可能失效。</p>
+</section>
+
+<main class="band" style="padding-top:0">
+  <h2>日程表</h2>
+  <div class="bar-f" role="group" aria-label="篩選">
+    <button class="chip" data-f="all" aria-pressed="true">全部</button>
+    <button class="chip" data-f="ly" aria-pressed="false">立法院</button>
+    <button class="chip" data-f="tp" aria-pressed="false">台北市議會</button>
+    <button class="chip" data-f="ntp" aria-pressed="false">新北市議會</button>
+    <button class="chip" data-f="up" aria-pressed="false">只看未來</button>
+    <button class="chip" data-f="star" aria-pressed="false">★ 我追蹤的</button>
+    <input type="search" id="q" placeholder="搜尋：預算、就職、質詢…" aria-label="搜尋日程">
+  </div>
+  <div id="list"></div>
+  <p class="note">狀態標示：<b>已完成</b>＝已發生並有報導；<b>已排定</b>＝議會或院會已決議；<b>依法/慣例</b>＝依法規或往例推估，尚待官方公告。日期以各機關議事日程為準，臨時會可能隨時加開。</p>
+</main>
+
+<section class="band">
+  <h2>官方資料來源</h2>
+  <p class="upd">連結檢查日：2026-11-30</p>
+  <div class="tools">
+    <div class="tl" style="--c:var(--ly)"><h3>立法院</h3><ul>
+      <li><a href="https://www.ly.gov.tw/" target="_blank" rel="noopener">立法院全球資訊網 ↗</a>：議事日程、院會紀錄</li>
+      <li><a href="https://ivod.ly.gov.tw/" target="_blank" rel="noopener">議事轉播 IVOD ↗</a>：委員會、院會影音</li></ul></div>
+    <div class="tl" style="--c:var(--tp)"><h3>台北市議會</h3><ul>
+      <li><a href="https://www.tcc.gov.tw/" target="_blank" rel="noopener">台北市議會官網 ↗</a>：議事日程、會議紀錄、議案檢索</li>
+      <li><a href="https://lawmaker.twreporter.org/council/taipei" target="_blank" rel="noopener">報導者觀測站：台北市議員 ↗</a></li></ul></div>
+    <div class="tl" style="--c:var(--ntp)"><h3>新北市議會</h3><ul>
+      <li><a href="https://www.ntp.gov.tw/" target="_blank" rel="noopener">新北市議會官網 ↗</a>：議事日程</li>
+      <li><a href="https://vod.ntp.gov.tw/ExamVOD/front/sessionagenda" target="_blank" rel="noopener">審查會日程表 ↗</a>：每場委員會審查的時間與議程</li>
+      <li><a href="https://vod.ntp.gov.tw/VodCloudV2/VOD/Index" target="_blank" rel="noopener">議事影音系統 ↗</a>：大會、審查會影音</li></ul></div>
+  </div>
+</section>
+
+<script>
+{
+const ORG={ly:{n:"立法院",c:"var(--ly)"},tp:{n:"台北市議會",c:"var(--tp)"},ntp:{n:"新北市議會",c:"var(--ntp)"}};
+const ST={done:"已完成",plan:"已排定",est:"依法/慣例"};
+const OFF={ly:["立法院議事轉播 IVOD","https://ivod.ly.gov.tw/"],tp:["台北市議會官網","https://www.tcc.gov.tw/"],ntp:["新北市議會議事影音","https://vod.ntp.gov.tw/VodCloudV2/VOD/Index"]};
+const E=[
+["ly","2026-09-01",null,"第11屆第6會期開議","2026年2月到8月底都沒有休會，延會直接接上第6會期。法定會期為9月至12月底。","done","https://news.ltn.com.tw/news/politics/breakingnews/5459072"],
+["ly","2026-10-16",null,"朝野協商：116年度總預算排定付委","協商決定10月27日請行政院長報告總預算編製經過並備質詢，之後交付委員會審查。","done","https://tw.news.yahoo.com/%E6%99%AE%E7%99%BC1%E8%90%AC%E9%80%B2%E5%BA%A6%E7%9C%8B%E9%80%99%E9%82%8A-%E6%9C%9D%E9%87%8E%E5%90%8C%E6%84%8F116%E5%B9%B4%E7%B8%BD%E9%A0%90%E7%AE%9710-27%E4%BB%98%E5%A7%94%E5%AF%A9%E6%9F%A5-035052213.html"],
+["ly","2026-10-27",null,"行政院長報告116年度中央政府總預算案","報告並備質詢後交付委員會審查。","done","https://tw.news.yahoo.com/%E6%99%AE%E7%99%BC1%E8%90%AC%E9%80%B2%E5%BA%A6%E7%9C%8B%E9%80%99%E9%82%8A-%E6%9C%9D%E9%87%8E%E5%90%8C%E6%84%8F116%E5%B9%B4%E7%B8%BD%E9%A0%90%E7%AE%9710-27%E4%BB%98%E5%A7%94%E5%AF%A9%E6%9F%A5-035052213.html"],
+["ly","2026-10-30",null,"院會決議：延會至2027年1月31日","同時決議：115年度追加預算案在11月20日前三讀；選前一週停開院會及委員會。","done","https://news.ltn.com.tw/news/politics/breakingnews/5623753"],
+["ly","2026-11-20",null,"追加預算案三讀期限（11/20、12/1 院會合併）","協商期限為11月20日前完成追加預算三讀。11月20日與12月1日合併為一次會議，該次不處理臨時提案。是否如期三讀請查院會紀錄。","plan","https://news.ltn.com.tw/news/politics/breakingnews/5623753"],
+["ly","2026-11-23","2026-11-27","九合一選舉週：停開院會及委員會","依慣例停會一週。","done","https://news.ltn.com.tw/news/politics/breakingnews/5623753"],
+["ly","2026-12-01",null,"院會（與11/20合併的那次會議）","不處理臨時提案。","plan","https://news.ltn.com.tw/news/politics/breakingnews/5623753"],
+["ly","2026-12-31",null,"原法定會期結束日","已決議延會，繼續開會。","plan","https://www.4gtv.tv/article/2026103004000010"],
+["ly","2027-01-05",null,"財政部：總預算若此日前三讀，普發1萬可在1/26首批入帳","這是行政部門的說法，不是立法院排定的議程。","est","https://www.ctee.com.tw/news/20261031700057-439901"],
+["ly","2027-01-31",null,"延會截止","延會主要用來審116年度中央政府總預算。","plan","https://news.ltn.com.tw/news/politics/breakingnews/5623753"],
+["tp","2026-07-15","2026-10-02","第14屆第8次定期大會（80天）","7/15開議、舉行預備會議，議員抽籤分配委員會。","done","https://news.ltn.com.tw/topic/%E5%8F%B0%E5%8C%97%E5%B8%82%E8%AD%B0%E6%9C%83"],
+["tp","2026-07-16",null,"市長施政報告及備詢","蔣萬安率市府團隊報告。","done","https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&sms=72544237BBE4C5F6&s=1BF5449E43B9A2BD"],
+["tp","2026-08-12",null,"116年度施政計畫及總預算案報告","歲入2,382億、歲出2,389億；同時報告115年度第二次追加減預算。","done","https://n.yam.com/Article/20260812810873"],
+["tp","2026-08-28",null,"市長專案報告","高齡居住、社宅輪候、韌性防災等專案。","done","https://more-news.tw/705468/"],
+["tp","2026-10-14",null,"本屆最後一場市政總質詢","","done","https://rise-mediacorp.com/archives/144736"],
+["tp","2026-10-27",null,"大會通過116年度總預算","歲出刪減5,600萬元，通過後為2,388.84億元；115年度第二次追加減預算也照案通過。","done","https://news.ltn.com.tw/news/politics/breakingnews/5620736"],
+["tp","2026-12-25",null,"第15屆市議員宣誓就職、選出正副議長","議員依法在上屆任期屆滿日就職，正副議長往例同日選出。新科議會：國民黨28、民進黨23、民眾黨6，無單一政黨過半（31席）。","est","https://zh.wikipedia.org/zh-tw/%E8%87%BA%E5%8C%97%E5%B8%82%E8%AD%B0%E5%93%A1%E5%88%97%E8%A1%A8"],
+["ntp","2026-06-08",null,"第7次定期會最後一天","民進黨團提案加開臨時會，國民黨團退席，人數不足未能表決。","done","https://www.cna.com.tw/news/aloc/202606080321.aspx"],
+["ntp","2026-07-30",null,"第4屆第8次定期會：市長施政報告","侯友宜任內最後一次施政報告。","done","https://news.ltn.com.tw/news/NewTaipei/breakingnews/5523050"],
+["ntp","2026-09-17",null,"116年度總預算案報告","歲入2,568.48億、歲出2,701.48億，差短133億元。","done","https://news.ltn.com.tw/news/politics/breakingnews/5577195"],
+["ntp","2026-09-18","2026-10-01","各審查委員會逐局處審查116年度總預算","教育、農業、交通、捷運、經發、文化、新聞、體育、區公所等，依審查會日程表排定。","done","https://vod.ntp.gov.tw/ExamVOD/front/sessionagenda"],
+["ntp","2026-09-30",null,"第1審查委員會：審查116年度總預算（區公所）","這場有議事影音可看。","done","https://vod.ntp.gov.tw/ExamVOD/Front/Video?VideoId=276e27cf-99b4-4aa3-803e-61e5c936e907"],
+["ntp","2026-12-25",null,"第5屆市議員宣誓就職、選出正副議長","依法與往例推估。新科議會：民進黨31、國民黨30、民眾黨3，無單一政黨過半（35席）。116年度總預算的三讀日期尚未查到，請以議會公告為準。","est","https://www.bnext.com.tw/article/93255/2026-taipei-new-taipei-city-councilor-election-results"],
+["ly","2026-11-28",null,"九合一地方選舉投票日","三機關共同時間點：地方議會改選。","done","https://news.ltn.com.tw/news/politics/breakingnews/5657091"]
+];
+const ev=E.map((r,i)=>({id:"e"+i,o:r[0],d:r[1],e:r[2],t:r[3],x:r[4],s:r[5],u:r[6]})).sort((a,b)=>a.d<b.d?-1:1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const W="日一二三四五六";
+let stars=new Set();try{stars=new Set(JSON.parse(localStorage.getItem("civicStars")||"[]"))}catch(_){}
+const save=()=>{try{localStorage.setItem("civicStars",JSON.stringify([...stars]))}catch(_){}};
+
+/* gantt */
+const g0=pd("2026-07-01"),g1=pd("2027-02-01"),span=g1-g0;
+const pct=s=>Math.max(0,Math.min(100,(pd(s)-g0)/span*100));
+const ms=[];for(let m=0;m<7;m++){const d=new Date(2026,6+m,1);ms.push(`<span style="left:${(d-g0)/span*100}%">${d.getMonth()+1}月</span>`)}
+document.getElementById("mscale").innerHTML=ms.join("");
+const BARS={
+ ly:[["2026-09-01","2027-01-01",""],["2027-01-01","2027-02-01","ext"],["2026-11-23","2026-11-28","gap"]],
+ tp:[["2026-07-15","2026-10-03",""]],
+ ntp:[]
+};
+const PINS={ly:["2026-10-27","2026-10-30"],tp:["2026-07-16","2026-08-12","2026-10-27","2026-12-25"],ntp:["2026-07-30","2026-09-17","2026-12-25"]};
+document.getElementById("rows").innerHTML=Object.keys(ORG).map(k=>{
+ const c=ORG[k].c;
+ const bars=BARS[k].map(([a,b,cl])=>`<div class="bar ${cl}" style="left:${pct(a)}%;width:${pct(b)-pct(a)}%;background:${c};color:${c}"></div>`).join("");
+ const pins=PINS[k].map(d=>`<div class="pin" title="${d}" style="left:${pct(d)}%;background:${c}"><i></i></div>`).join("");
+ const extra=k==="ntp"?`<div style="position:absolute;top:44px;left:0;font-size:12px;color:var(--mute);white-space:nowrap">定期會起訖待官方確認，僅標重要議程</div>`:"";
+ return `<div class="row"><b style="color:${c}">${ORG[k].n}</b><div class="track">${bars}${pins}${extra}</div></div>`}).join("");
+if(today>=g0&&today<g1){const nl=document.createElement("div");nl.className="nowline";
+ const rows=document.getElementById("rows");rows.style.position="relative";
+ nl.style.left=`calc(7.5em + (100% - 7.5em) * ${(today-g0)/span})`;
+ const mq=matchMedia("(max-width:600px)");const setL=()=>{const off=mq.matches?"4.6em":"7.5em";nl.style.left=`calc(${off} + (100% - ${off}) * ${(today-g0)/span})`};setL();mq.addEventListener("change",setL);
+ nl.innerHTML=`<em>今天 ${today.getMonth()+1}/${today.getDate()}</em>`;document.getElementById("gwrap").appendChild(nl)}
+
+/* next up */
+const up=ev.filter(e=>pd(e.d)>=today);
+const nextBy=Object.keys(ORG).map(k=>up.find(e=>e.o===k)).filter(Boolean);
+document.getElementById("next").innerHTML=nextBy.map(e=>{const dd=Math.round((pd(e.d)-today)/864e5);const dt=pd(e.d);
+ return `<div class="nx" style="border-top:3px solid ${ORG[e.o].c}"><div class="c" style="margin:0 0 6px">${ORG[e.o].n}・下一個日程</div><div class="d">${dd===0?"今天":dd+" 天後"}</div><div style="margin-top:6px;font-weight:700">${dt.getMonth()+1}/${dt.getDate()}（${W[dt.getDay()]}）${esc(e.t)}</div></div>`}).join("");
+
+/* list */
+let F="all",Q="";
+const list=document.getElementById("list");
+function render(){
+ const q=Q.trim().toLowerCase();
+ const rows=ev.filter(e=>(F==="all"||F===e.o||(F==="up"&&pd(e.e||e.d)>=today)||(F==="star"&&stars.has(e.id)))&&(!q||(e.t+e.x+ORG[e.o].n).toLowerCase().includes(q)));
+ if(!rows.length){list.innerHTML=`<div class="empty">${F==="star"?"還沒有追蹤的日程，點右側 ☆ 就能加入。":"沒有符合的日程。"}</div>`;return}
+ let cur="",h="";
+ for(const e of rows){const d=pd(e.d),key=`${d.getFullYear()}年${d.getMonth()+1}月`;
+  if(key!==cur){cur=key;h+=`<div class="mon">${key}</div>`}
+  const end=e.e?pd(e.e):null;const past=(end||d)<today;
+  const when=`${d.getMonth()+1}/${d.getDate()}<small>週${W[d.getDay()]}${end?` 至 ${end.getMonth()+1}/${end.getDate()}`:""}</small>`;
+  const on=stars.has(e.id);
+  h+=`<div class="ev${past?" past":""}"><div class="t">${when}</div><div><h3><span class="tag" style="background:${ORG[e.o].c}">${ORG[e.o].n}</span><a class="ra" href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a></h3>${e.x?`<p>${esc(e.x)}</p>`:""}<p class="mlinks"><span class="st ${e.s}">${ST[e.s]}</span><a href="${esc(e.u)}" target="_blank" rel="noopener">${e.s==="done"?"這場會議的紀錄":"相關報導"} ↗</a><a href="${OFF[e.o][1]}" target="_blank" rel="noopener">${OFF[e.o][0]} ↗</a></p></div><button class="star" data-id="${e.id}" aria-pressed="${on}" aria-label="${on?"取消追蹤":"追蹤"}：${esc(e.t)}">${on?"★":"☆"}</button></div>`}
+ list.innerHTML=h}
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+document.getElementById("q").addEventListener("input",e=>{Q=e.target.value;render()});
+list.addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;const id=b.dataset.id;stars.has(id)?stars.delete(id):stars.add(id);save();render()});
+render();
+
+/* ===== 選區議員 ===== */
+const PC={"國民黨":"#2b5aa8","民進黨":"#2e8b57","民眾黨":"#21a3a8","新黨":"#d4a017","社會民主黨":"#d6336c","無黨籍":"#8a8f96"};
+const P={"國":"國民黨","民":"民進黨","眾":"民眾黨","新":"新黨","社":"社會民主黨","無":"無黨籍"};
+const D={
+ tp:[
+  ["第1選區","士林區、北投區","林延鳳民 鍾佩玲民 黃瀞瑩眾 張斯綱國 陳慈慧民 侯漢廷新 陳賢蔚民 林世宗民 汪志冰國 陳怡潔無 林杏兒國 林揚庭國"],
+  ["第2選區","內湖區、南港區","高嘉瑜民 陳又新民 游淑慧國 陳宥丞眾 闕枚莎國 李明賢國 何孟樺民 陳冠安國 吳世正國"],
+  ["第3選區","松山區、信義區","許淑華民 詹為元國 李明璇國 戴錫欽國 洪健益民 郭凡民 張文潔民 許甫眾 許原榮國"],
+  ["第4選區","中山區、大同區","林亮君民 陳炳甫國 柳采葳國 顏若芳民 林珍羽眾 葉林傳國 林子揚民 賴俊翰民"],
+  ["第5選區","中正區、萬華區","洪婉臻民 徐立信無 吳怡萱眾 張延廷國 馬郁雯民 郭昭巖國 吳志剛國 劉耀仁民"],
+  ["第6選區","大安區、文山區","苗博雅社 李柏毅國 簡舒培民 曾獻瑩國 鍾沛君國 劉品妡民 張志豪眾 徐弘庭國 王欣儀國 耿葳國 王閔生民 楊植斗國 陳聖文民"],
+  ["第7選區","平地原住民","李芳儒國"],
+  ["第8選區","山地原住民","李傅鈺婷國"]],
+ ntp:[
+  ["第1選區","石門區、三芝區、淡水區、八里區","鄭宇恩民 陳偉杰國 呂鈞鴻國 陳家琪國"],
+  ["第2選區","五股區、泰山區、林口區","陳明義國 戴翎育民 李宇翔民 蔡佩呈國 蔡淑君國"],
+  ["第3選區","新莊區","林秉宥民 蔣根煌國 吳奕萱民 蔡健棠國 陳世軒眾 陳岱吟民 翁震州民"],
+  ["第4選區","三重區、蘆洲區","黃桂蘭國 彭佳芸民 蔡政呈國 李余典民 陳俊維民 李倩萍民 李翁月娥無 王威元國 顏蔚慈民"],
+  ["第5選區","板橋區","戴瑋姍民 林國春國 山田摩衣民 林子宇眾 黃淑君民 周韋翰國 鄧凱勛國 曾煥嘉國 陳俊諺民"],
+  ["第6選區","中和區","陳錦錠國 張志豪民 金瑞龍國 陳怡君眾 張嘉玲民 張維倩民"],
+  ["第7選區","永和區","陳以樂國 羅文崇民 陳鴻源國"],
+  ["第8選區","樹林區、鶯歌區、土城區、三峽區","彭一書民 吳昇翰民 林金結國 黃永昌國 高乃芸民 廖宜琨民 洪佳君國 卓冠廷民 蘇泓欽無"],
+  ["第9選區","新店區、深坑區、石碇區、坪林區、烏來區","黃心華國 劉哲彰國 陳韋任民 陳儀君國 陳乃瑜民"],
+  ["第10選區","瑞芳區、平溪區、雙溪區、貢寮區","林裔綺民"],
+  ["第11選區","汐止區、金山區、萬里區","何元楷國 張錦豪民 白珮茹國 蔡美華民"],
+  ["第12選區","平地原住民","楊春妹國 宋雨蓁無 吳國譽國 蘇錦雄民"],
+  ["第13選區","山地原住民","馬見無 何應明國"]]
+};
+const CITY={tp:{n:"台北市"},ntp:{n:"新北市"}};
+/* 來源：[媒體, 發布日期, 網址] */
+const SRC={
+ ltn1736348:["自由時報","2025-12-18","https://news.ltn.com.tw/news/Taipei/paper/1736348"],
+ tn1122408:["台灣新報（中央社）","2025-12-17","https://taronews.tw/2025/12/17/1122408/"],
+ ymay1217:["Yahoo新聞（中央社）","2025-12-17","https://tw.news.yahoo.com/%E5%8C%97%E5%B8%82%E5%BA%9C%E7%B8%BD%E9%A0%90%E7%AE%97%E5%88%9D%E5%AF%A96%E5%BA%A6%E9%97%96%E9%97%9C%E9%80%9A%E9%81%8E-%E7%B6%A0%E6%89%B9%E6%9C%AA%E6%A0%B8%E5%AF%A6%E7%B7%A8%E5%88%97-085355806.html"],
+ tn1106536:["台灣新報（中央社）","2025-11-06","https://taronews.tw/2025/11/06/1106536/"],
+ cna1218:["中央社","2025-12-18","https://www.cna.com.tw/news/aloc/202512180358.aspx"],
+ ltn1738279:["自由時報","2026-01-02","https://news.ltn.com.tw/news/life/paper/1738279"],
+ ltn5301393:["自由時報","2026-01-06","https://news.ltn.com.tw/news/politics/breakingnews/5301393"],
+ cna0119:["中央社","2026-01-19","https://www.cna.com.tw/news/aloc/202601190278.aspx"],
+ y2bei:["Yahoo新聞","2026-01-21","https://tw.news.yahoo.com/%E5%8C%97%E5%B8%82%E4%BA%8C%E5%82%99%E9%87%91%E8%A1%A8%E6%B1%BA-%E8%97%8D%E7%87%9F%E5%8A%9B%E4%BF%9D7-4%E5%84%84-201000753.html"],
+ ltntopic:["自由時報 台北市議會專題","2026-07-15～17","https://news.ltn.com.tw/topic/%E5%8F%B0%E5%8C%97%E5%B8%82%E8%AD%B0%E6%9C%83"],
+ udn9644250:["聯合報","2026-07-22","https://udn.com/news/story/6656/9644250"],
+ udn9655644:["聯合報","2026-07-28","https://udn.com/news/story/6656/9655644"],
+ ltn5520280:["自由時報","2026-07-28","https://news.ltn.com.tw/news/politics/breakingnews/5520280"],
+ ltn5620736:["自由時報","2026-10-27","https://news.ltn.com.tw/news/politics/breakingnews/5620736"],
+ twrCJL:["報導者觀測站・張嘉玲","2026-11-29 擷取","https://lawmaker.twreporter.org/council/new-taipei/lawmaker/chang-chia-ling-new-taipei"],
+ twrCSX:["報導者觀測站・陳世軒","2026-11-29 擷取","https://lawmaker.twreporter.org/council/new-taipei/lawmaker/chen-shih-hsuan-new-taipei"],
+ twrTWS:["報導者觀測站・戴瑋姍","2026-11-29 擷取","https://lawmaker.twreporter.org/council/new-taipei/lawmaker/tai-wei-shan-new-taipei"],
+ cna0608:["中央社","2026-06-08","https://www.cna.com.tw/news/aloc/202606080321.aspx"],
+ ltn1758041:["自由時報","2026-06-09","https://news.ltn.com.tw/news/NewTaipei/paper/1758041"],
+ udn9528926:["聯合報","2026-05-27","https://udn.com/news/story/6885/9528926"],
+ udn9715671:["聯合報","2026-08","https://udn.com/news/story/6656/9715671"],
+ thot0831:["台灣好新聞","2026-08-31","https://www.taiwanhot.net/news/1146657/%E6%96%B0%E5%8C%97%E8%AD%B0%E6%9C%83%E5%B8%82%E6%94%BF%E7%B8%BD%E8%B3%AA%E8%A9%A2+%E8%AD%B0%E5%93%A1%E6%8A%B1%E5%B1%88%E7%B5%B1%E7%B1%8C%E5%88%86%E9%85%8D%E7%A8%85%E6%AC%BE%E4%BA%BA%E5%9D%87%E9%A0%90%E7%AE%97%E5%A2%8A%E5%BA%95"],
+ thot0909:["台灣好新聞","2026-09-09","https://taiwanhot.net/news/focus/1147665/%E6%96%B0%E5%8C%97%E8%AD%B0%E6%9C%83%E5%B8%82%E6%94%BF%E7%B8%BD%E8%B3%AA%E8%A9%A2+%E7%B6%A0%E8%AD%B0%E5%93%A1%E8%81%9A%E7%84%A6%E8%B2%A1%E5%8A%83%E6%B3%95%E5%88%86%E9%85%8D/72/%E6%96%B0%E5%8C%97"],
+ storm0909:["風傳媒 新北市議會專題","2026-09-09","https://www.storm.mg/keyword/%E6%96%B0%E5%8C%97%E5%B8%82%E8%AD%B0%E6%9C%83"],
+ cna0827:["Yahoo新聞（中央社）","2026-08-27","https://tw.news.yahoo.com/%E6%96%B0%E5%8C%97%E8%AD%B0%E6%9C%83%E6%B1%BA%E7%AE%97%E5%AF%A9%E6%9F%A5-%E8%AD%B0%E5%93%A1%E9%80%A32%E5%A4%A9-%E6%B8%85%E9%BB%9E%E4%BA%BA%E6%95%B8-%E6%8F%90%E5%89%8D%E6%95%A3%E6%9C%83-084322849.html"],
+ ntpvod:["新北市議會 審查會日程表","2026-09～10","https://vod.ntp.gov.tw/ExamVOD/front/sessionagenda"],
+ ntpvid:["新北市議會 議事影音","2026-09-30","https://vod.ntp.gov.tw/ExamVOD/Front/Video?VideoId=276e27cf-99b4-4aa3-803e-61e5c936e907"],
+ ycna1218:["Yahoo新聞","2025-12-19","https://tw.news.yahoo.com/%E6%96%B0%E5%8C%97%E8%AD%B0%E6%9C%83%E9%80%9A%E9%81%8E742%E6%A1%88-%E6%98%8E%E5%B9%B4%E7%BA%8C%E5%AF%A9%E9%A0%90%E7%AE%97-201000477.html"],
+ storm11165601:["風傳媒","2026-09-17","https://www.storm.mg/article/11165601"]
+};
+/* 每位議員的紀錄：[日期, 類型, 內容, 來源代號] */
+const R={
+ "tp:顏若芳":[["2025-11-05","暫擱","大會一讀時對市府總預算等17案表示意見、全數暫擱，理由是市府不願加碼普發現金。","tn1106536"],
+  ["2025-12-17","審預算","要求市府在總預算二讀前，交代新增442億統籌分配稅款的使用細項。","ymay1217"],
+  ["2026-01-06","委員會","民政委員會審秘書處預算時，批評相關委員會出席率僅四成，主張刪除國際小組、大陸小組委員會預算。","ltn5301393"],
+  ["2026-07-22","提案","與民進黨團提案要求市府建置「議員索資公開平台」，一讀通過交付民政委員會。","udn9644250"],
+  ["2026-07-28","委員會","民政委員會審索資平台提案，認為市府要3個月建置太久。","udn9655644"]],
+ "tp:簡舒培":[["2025-12-17","質詢","質疑主計處要議會先審近700億元總預算、442億元再以追加減處理，表示無法接受。","tn1122408"],
+  ["2026-07-16","質詢","大會中與市長蔣萬安就議員索資爭議激烈交鋒。","ltntopic"],
+  ["2026-07-22","提案","與民進黨團提案建置議員索資公開平台。","udn9644250"],
+  ["2026-07-28","委員會","民政委員會審索資平台提案，認為市府要3個月建置太久。","udn9655644"]],
+ "tp:洪健益":[["2025-12-17","審預算","要求市府說明中央與地方事權劃分是否已有共識。","ymay1217"],
+  ["2026-01-02","委員會","以工務委員會召集人身分完成工務局預算審查；委員會對拆除公館圓環動用籠統項目6千多萬元通過附帶決議，未來超過5千萬元要送議會備查。","ltn1738279"],
+  ["2026-07-22","提案","與民進黨團提案建置議員索資公開平台。","udn9644250"]],
+ "tp:林世宗":[["2026-01-02","委員會","以財建委員會召集人身分暫擱花卉市場、畜產公司及資訊局軟體授權費（兩億多元）等預算。","ltn1738279"]],
+ "tp:柳采葳":[["2026-01-02","委員會","以警政衛生委員會召集人身分，擱置警察局預算，要求補充說明北捷攻擊事件後的通訊設備、裝備與培訓經費。","ltn1738279"]],
+ "tp:張斯綱":[["2026-01-02","委員會","以教育委員會召集人身分完成首輪預算審議。","ltn1738279"]],
+ "tp:許淑華":[["2025-12-18","委員會","以民政委員會第一召集人身分，因副市長林奕華未列席說明限縮索資，暫擱相關局處115年度預算。","cna1218"]],
+ "tp:何孟樺":[["2025-12-18","委員會","民政委員會中批評市府限縮議員索資、剝奪監督權。","cna1218"]],
+ "tp:李芳儒":[["2025-12-18","委員會","民政委員會中表示尊重委員會決議，盼府會良性溝通。","cna1218"]],
+ "tp:曾獻瑩":[["2025-12-17","審預算","主張統籌分配稅款金額仍有不確定性，應等確定後再由市府完整送審。","ltn1736348"]],
+ "tp:李明賢":[["2026-01-20","表決","以國民黨團書記長身分提議二備金恢復原編7.4億元；表決27票贊成、18票反對、3票棄權通過。","y2bei"]],
+ "tp:游淑慧":[["2026-01-20","表決","二備金表決後，對在場民眾黨議員投棄權表示訝異。","y2bei"]],
+ "tp:戴錫欽":[["2026-01-19","主持","以議長身分主持被暫擱預算的政黨協商，二備金案送大會表決。","cna0119"],
+  ["2026-10-27","主持","主持大會審議通過116年度總預算。","ltn5620736"]],
+ "tp:王閔生":[["2026-07-15","質詢","以民進黨團總召身分，在開議日批評市府處理淹水等問題反應慢。","ltntopic"],
+  ["2026-07-22","提案","率民進黨團提案建置議員索資公開平台。","udn9644250"],
+  ["2026-07-28","委員會","民政委員會審其索資平台提案；市府秘書長允諾3個月內研擬。","ltn5520280"]],
+ "tp:林珍羽":[["2026-07-28","委員會","民政委員會審索資平台提案時發言，回溯柯文哲市府時期的索資情況。","udn9655644"]],
+ "tp:汪志冰":[["2026-07-17","質詢","在大會批評惡意索資壓垮基層，表示願意讓市府公布議員索資資訊。","ltntopic"]],
+ "tp:劉耀仁":[["2026-07-22","提案","與民進黨團提案建置議員索資公開平台。","udn9644250"]],
+ "tp:鍾佩玲":[["2026-07-22","提案","與民進黨團提案建置議員索資公開平台。","udn9644250"]],
+ "tp:陳慈慧":[["2026-07-22","提案","與民進黨團提案建置議員索資公開平台。","udn9644250"]],
+ "ntp:張嘉玲":[["2026-10","議案","建請市府建立學生交通車駕駛資訊公開及保密申訴求助機制。","twrCJL"],
+  ["2026-06","議案","建請在行人號誌等候逾200秒的路口增設大型遮陽傘（新北超過210秒的路口有586處）。","twrCJL"]],
+ "ntp:陳世軒":[["2026-09","議案","建請教育局為特教班學生提供寒暑假全日照顧、延長服務週數，並支援午餐與交通。","twrCSX"],
+  ["2026-02","議案","建請在不排擠社福預算下，全面提升學校營養午餐品質。","twrCSX"]],
+ "ntp:戴瑋姍":[["2026-10","議案","建請修正動保案件檢舉獎金發放計畫，擴大可核發的違規項目。","twrTWS"],
+  ["2026-10","議案","建請輔導寵物殯葬業者合法設立，增加合法服務量能。","twrTWS"],
+  ["2026-10","議案","建請優化山豬吊、捕獸夾回收獎勵機制。","twrTWS"]],
+ "ntp:李余典":[["2026-09-09","質詢","總質詢要求推動65歲以上長者不排富、全額補助健保費。","storm0909"]],
+ "ntp:李倩萍":[["2026-08","決算","以民進黨團副召身分，批評國民黨議員在決算審查時要求清點人數導致流會。","udn9715671"],
+  ["2026-09-09","質詢","總質詢聚焦統籌分配款、捷運補助、敬老卡等。","thot0909"]],
+ "ntp:張維倩":[["2026-09-09","質詢","總質詢聚焦統籌分配款、捷運中央補助、敬老卡、塭仔圳社宅、教師權益。","thot0909"]],
+ "ntp:翁震州":[["2026-09-09","質詢","總質詢聚焦統籌分配款、捷運中央補助、敬老卡、塭仔圳社宅、教師權益。","thot0909"]],
+ "ntp:彭一書":[["2026-09-09","質詢","總質詢聚焦統籌分配款、捷運中央補助、敬老卡、塭仔圳社宅、教師權益。","thot0909"]],
+ "ntp:陳儀君":[["2026-08-31","質詢","總質詢關注新北人均統籌分配稅款僅2.66萬元、全國墊底。","thot0831"]],
+ "ntp:黃心華":[["2026-08-31","質詢","總質詢關注新北人均統籌分配稅款全國墊底。","thot0831"]],
+ "ntp:陳家琪":[["2026-08-31","質詢","總質詢關注新北人均統籌分配稅款全國墊底。","thot0831"]],
+ "ntp:洪佳君":[["2026-08-31","質詢","總質詢關注新北人均統籌分配稅款全國墊底。","thot0831"]],
+ "ntp:林國春":[["2026-08-31","質詢","總質詢關注新北人均統籌分配稅款全國墊底。","thot0831"]],
+ "ntp:陳錦錠":[["2026-08-31","質詢","總質詢關注新北人均統籌分配稅款全國墊底。","thot0831"]],
+ "ntp:楊春妹":[["2026-08-31","質詢","總質詢關注新北人均統籌分配稅款全國墊底。","thot0831"],
+  ["2026-05-27","質詢","總質詢建議將樹豆、過貓、箭筍等原住民野菜納入免費營養午餐。","udn9528926"]],
+ "ntp:蔡淑君":[],
+ "ntp:馬見":[["2026-08-27","決算","審查總決算時，因市府未完整提供原住民相關資料而提出清點人數，最後人數不足散會。","cna0827"]]
+};
+delete R["ntp:蔡淑君"];
+const NEW=new Set(["tp:陳聖文","tp:賴俊翰","tp:陳又新","tp:馬郁雯","tp:郭凡","tp:劉品妡","tp:林子揚",
+ "ntp:呂鈞鴻","ntp:周韋翰","ntp:鄧凱勛","ntp:林子宇","ntp:陳俊諺","ntp:何元楷","ntp:蔡佩呈","ntp:吳奕萱","ntp:陳岱吟"]);
+/* 全市議會層級案件 */
+const CR={
+ tp:[["2025-11-05","大會一讀時，115年度總預算遭民進黨團暫擱，之後連續暫擱5次。","tn1106536"],
+  ["2025-12-17","第6次提案才讓115年度總預算交付委員會審查。","ltn1736348"],
+  ["2026-01-06","民政委員會：蔣萬安特別費打95折，正副局長特別費打98折。","ltn5301393"],
+  ["2026-01-20","臨時大會表決二備金，恢復原編7.4億元；115年度總預算通過，歲出刪減2.32億元。","y2bei"],
+  ["2026-07-22","民進黨團「議員索資公開平台」提案一讀，交付民政委員會。","udn9644250"],
+  ["2026-07-28","民政委員會審索資平台提案，市府表示支持、需3個月建置，決議照市府研議辦理。","udn9655644"],
+  ["2026-10-27","116年度總預算審議通過，歲出2,388.84億元、刪減5,600萬元；115年度第二次追加減預算照案通過。","ltn5620736"]],
+ ntp:[["2025-12-18","第6次定期會閉會，通過742案；115年度總預算未審完，1/2加開臨時會。","ycna1218"],
+  ["2026-06-08","第7次定期會最後一天，民進黨團提案加開臨時會。","cna0608"],
+  ["2026-06-09","民進黨團臨時動議要求市長就福利政策財源專案報告，表決時國民黨團退席、人數不足流會。","ltn1758041"],
+  ["2026-08-27","審查總決算，議員連兩天提出清點人數，提前散會。","cna0827"],
+  ["2026-09-17","市長報告116年度總預算：歲入2,568.48億、歲出2,701.48億元。","storm11165601"],
+  ["2026-09-18","各審查委員會開始逐局處審查116年度總預算（教育、交通、捷運、經發、新聞、體育、區公所等），排到10/1以後。","ntpvod"],
+  ["2026-09-30","第1審查委員會審查116年度總預算（區公所）。","ntpvid"]]
+};
+const opts=c=>{const o=[];D[c].forEach((d,i)=>d[1].split("、").forEach(a=>o.push([a,i])));
+ return o.sort((a,b)=>/原住民/.test(a[0])-/原住民/.test(b[0])).map(([a,i])=>`<option value="${i}">${esc(a)}${/原住民/.test(a)?"（原住民選區）":""}</option>`).join("")};
+let city="tp",show="all";
+try{const s=JSON.parse(localStorage.getItem("civicArea")||"null");if(s&&D[s.c]){city=s.c}}catch(_){}
+const area=document.getElementById("area");
+const fmt=d=>d.length===7?d.replace("-","年")+"月":d;
+const li=(d,k,t,s)=>{const S=SRC[s]||["","",""];return `<li><time>${esc(fmt(d))}</time><div>${k?`<span class="k">${esc(k)}</span>`:""}<a class="ra" href="${esc(S[2])}" target="_blank" rel="noopener">${esc(t)}</a><span class="s">出處：<a href="${esc(S[2])}" target="_blank" rel="noopener">${esc(S[0])}</a>・發布 ${esc(S[1])} ↗</span></div></li>`};
+function showD(){
+ const i=+area.value,[no,areas,list]=D[city][i];const C=CITY[city];
+ const ppl=list.split(" ").map(s=>({n:s.slice(0,-1),p:P[s.slice(-1)]}));
+ const cnt={};ppl.forEach(x=>cnt[x.p]=(cnt[x.p]||0)+1);
+ const seat=Object.entries(cnt).map(([p,n])=>`<i title="${p} ${n}席" style="flex:${n};background:${PC[p]}"></i>`).join("");
+ const sum=Object.entries(cnt).map(([p,n])=>`${p} ${n}`).join("、");
+ const withRec=ppl.filter(x=>R[city+":"+x.n]).length;
+ document.getElementById("dhead").innerHTML=`<div class="dh"><b>${C.n}${no}</b><span>${esc(areas)}・應選 ${ppl.length} 席（${sum}）・${withRec} 位有紀錄</span><div class="seats" aria-hidden="true">${seat}</div></div>`;
+ const cards=ppl.filter(x=>show==="all"||R[city+":"+x.n]).map(x=>{const key=city+":"+x.n,rs=(R[key]||[]).slice().sort((a,b)=>a[0]<b[0]?1:-1);
+  const badge=NEW.has(key)?`<span class="badge">新人・12/25就職</span>`:"";
+  const body=rs.length?`<ol class="rec">${rs.map(r=>li(r[0],r[1],r[2],r[3])).join("")}</ol>`
+   :`<p class="none">${NEW.has(key)?"第一次當選，還沒有審案紀錄。":"本次整理沒找到2025/12～2026/10間指名這位議員的審案報導。"}</p>`;
+  return `<div class="cc" style="--pc:${PC[x.p]}"><h3>${esc(x.n)}<small>${x.p}</small>${badge}</h3>${body}</div>`}).join("");
+ document.getElementById("cgrid").innerHTML=cards||`<p class="none">這一區目前沒有找到具名紀錄。</p>`;
+ document.getElementById("cityh").textContent=`${C.n}議會全體審理紀錄`;
+ document.getElementById("cityrec").innerHTML=CR[city].slice().sort((a,b)=>a[0]<b[0]?1:-1).map(r=>li(r[0],"",r[1],r[2])).join("");
+ try{localStorage.setItem("civicArea",JSON.stringify({c:city,i}))}catch(_){}
+}
+function setCity(c,keep){city=c;document.querySelectorAll("[data-city]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.city===c));
+ area.innerHTML=opts(c);
+ if(keep!=null&&area.querySelector(`option[value="${keep}"]`))area.value=keep;showD()}
+document.querySelectorAll("[data-city]").forEach(b=>b.addEventListener("click",()=>setCity(b.dataset.city)));
+document.querySelectorAll("[data-show]").forEach(b=>b.addEventListener("click",()=>{show=b.dataset.show;document.querySelectorAll("[data-show]").forEach(x=>x.setAttribute("aria-pressed",x===b));showD()}));
+area.addEventListener("change",showD);
+let keep=null;try{const s=JSON.parse(localStorage.getItem("civicArea")||"null");if(s&&s.c===city)keep=s.i}catch(_){}
+setCity(city,keep);
+}
+</script>
+</body>
+</html>

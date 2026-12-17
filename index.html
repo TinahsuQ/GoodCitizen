@@ -1,9 +1,9 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset=utf8><title>雙北市民監督站</title><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png"><link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png"><link rel="icon" sizes="192x192" href="icon-192.png"><link rel="icon" href="favicon.ico"><meta name="apple-mobile-web-app-title" content="雙北監督"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="zh-Hant"><head><meta charset=utf8><title>雙北市民監督站</title><link rel="apple-touch-icon" href="apple-touch-icon.png?v=2"><link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167.png?v=2"><link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152.png?v=2"><link rel="icon" sizes="192x192" href="icon-192.png?v=2"><link rel="icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2"><link rel="icon" sizes="32x32" href="favicon-32.png?v=2"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f1316" media="(prefers-color-scheme: dark)"><meta name="description" content="雙北市長、議會、立法院在做什麼，每筆都附出處與日期。"><meta property="og:type" content="website"><meta property="og:title" content="雙北市民監督站"><meta property="og:description" content="雙北市長、議會、立法院在做什麼，每筆都附出處與日期。"><meta property="og:url" content="https://tinahsuq.github.io/GoodCitizen/"><meta property="og:image" content="https://tinahsuq.github.io/GoodCitizen/social-preview.png?v=2"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image"><meta name="apple-mobile-web-app-title" content="雙北監督"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>雙北市民監督站</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -1148,6 +1148,8 @@ document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key!=="Arrow
  const n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length];showTab(n,true);document.getElementById("t-"+n).focus()});
 addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
 showTab(location.hash.slice(1)||"today");
+/* 從主畫面捷徑開啟時沒有重新整理鈕：離開超過30分鐘再回來就自動載入最新資料 */
+let hidAt=0;document.addEventListener("visibilitychange",()=>{if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>18e5&&matchMedia("(display-mode: standalone)").matches)location.reload()});
 /* 四年行事曆 */
 const yrs=[2027,2028,2029,2030];
 const roc=y=>y-1911;

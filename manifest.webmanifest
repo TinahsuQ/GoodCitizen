@@ -1,0 +1,22 @@
+{
+  "name": "雙北市民監督站",
+  "short_name": "雙北監督",
+  "lang": "zh-Hant",
+  "id": "/GoodCitizen/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dcecf9",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "icon-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-192.png?v=2", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-maskable-512.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "今日焦點", "url": "./#today"},
+    {"name": "議會・立院日程", "url": "./#schedule"},
+    {"name": "議員站", "url": "./#district"}
+  ]
+}

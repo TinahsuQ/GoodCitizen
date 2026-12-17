@@ -101,6 +101,17 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 .yr li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:6px 0;font-size:15px}
 .yr li span{font-weight:700;white-space:nowrap}
 @media(max-width:600px){.mt .r{grid-template-columns:minmax(0,1fr)}.mt .r.h{display:none}.yr li{grid-template-columns:minmax(0,1fr);gap:0}}
+/* 小插圖 */
+.hero h1{font-size:clamp(24px,7.6vw,48px);white-space:nowrap}.hero{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.hero>div,.hero>h1{flex:1 1 auto}.hero h2{margin-bottom:6px}
+.ill{flex:none;width:clamp(104px,18vw,176px);height:auto;--skin:light-dark(#f4c9a4,#e0ae86);--paper:light-dark(#ffffff,#dfe5ea);--line:light-dark(#2b3238,#0f1316)}
+.ill .t{fill:var(--tp)}.ill .o{fill:light-dark(#ef9a4d,#f09a5e)}.ill .b{fill:var(--ly)}.ill .r{fill:var(--now)}
+.ill .b2{fill:light-dark(#b9cfe9,#3c5674)}.ill .cl{fill:light-dark(#dde7f1,#2b3944)}
+.ill .wd{fill:light-dark(#c98f5a,#b27a47)}.ill .wd2{fill:light-dark(#a8703f,#8a5a30)}
+.ill .wh{fill:var(--paper)}.ill .sk{fill:var(--skin)}.ill .h1{fill:light-dark(#3a2d28,#1f1815)}.ill .h2{fill:light-dark(#6b4430,#4d2f20)}.ill .dk{fill:var(--line)}
+.ill .ln,.ill .gl,.ill .wl,.ill .tk,.ill .hd,.ill .bx,.ill .ring{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ill .g{stroke:var(--mute);opacity:.6}.ill .gl{stroke:light-dark(#9fb0c0,#7d8f9e);stroke-width:3}.ill .wl{stroke:#fff;stroke-width:3}.ill .tk{stroke:var(--tp);stroke-width:3}.ill .bx{stroke:#9fb0c0;stroke-width:2}
+.ill .hd{stroke:light-dark(#2b3238,#9aa5ae);stroke-width:6}.ill .ring{stroke:var(--ly);stroke-width:5}.ill .lens{fill:light-dark(#eaf3fc,#cfdeea)}
+.ill rect.wh,.ill .pp{stroke:light-dark(#cfd8e0,#9aa5ae);stroke-width:1.5}
 /* 底部固定主分頁 */
 body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--rule);box-shadow:0 -4px 16px rgb(0 0 0/.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
@@ -183,8 +194,7 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 </head>
 <body>
 <header class="band panel" id="p-today" role="tabpanel" aria-labelledby="t-today">
-  <h1>雙北市民監督站：市長、議會、立法院</h1>
-  <p class="lede">市長、議會、立法院在做什麼，每筆都附出處與日期。</p>
+  <div class="hero"><h1>雙北市民監督站</h1><svg class="ill" viewBox="0 0 160 106" aria-hidden="true"><path class="ln g" d="M6 102h148"/><circle class="o" cx="126" cy="24" r="11"/><path class="cl" d="M16 34h26a7 7 0 0 0 0-14 11 11 0 0 0-20-2 8 8 0 0 0-6 16z"/><path class="b2" d="M14 60h20v42H14zM122 54h22v48h-22z"/><path class="t" d="M40 46h24v56H40z"/><path class="b" d="M70 72h46v30H70z"/><path class="o" d="M64 72l29-17 29 17z"/><path class="wh" d="M77 78h5v18h-5zM90.500 78h5v18h-5zM104 78h5v18h-5zM45 53h5v5h-5zM54 53h5v5h-5zM45 64h5v5h-5zM54 64h5v5h-5zM45 75h5v5h-5zM54 75h5v5h-5zM128 62h4v4h-4zM135 62h4v4h-4zM128 73h4v4h-4zM135 73h4v4h-4zM20 68h8v4h-8zM20 78h8v4h-8z"/><path class="ln" d="M93 55V40"/><path class="r" d="M93 40h13l-3 4 3 4H93z"/></svg></div>
   <div class="topbar">
     <p class="stamp">資料更新：<b>2026-12-17（週四）15:25</b> 台北時間</p>
     <div class="today">
@@ -318,13 +328,15 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   <button type="button" role="tab" id="t-promise" data-tab="promise" aria-controls="p-promise" aria-selected="false" title="選前政見" aria-label="政見：選前政見"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8.500 9l1.500 1.500L12.500 8M8.500 15l1.500 1.500 2.500-2.500M15 9.500h1.500M15 15.500h1.500"/></svg>政見</button>
   <button type="button" role="tab" id="t-pledge" data-tab="pledge" aria-controls="p-pledge" aria-selected="false" title="議題・事件" aria-label="議題：議題・事件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2 4 2 4H6"/></svg>議題</button>
   <button type="button" role="tab" id="t-schedule" data-tab="schedule" aria-controls="p-schedule" aria-selected="false" title="議會・立院日程" aria-label="日程：議會・立院日程"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>日程</button>
-  <button type="button" role="tab" id="t-district" data-tab="district" aria-controls="p-district" aria-selected="false" title="我的選區議員" aria-label="選區：我的選區議員"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg>選區</button>
+  <button type="button" role="tab" id="t-district" data-tab="district" aria-controls="p-district" aria-selected="false" title="議員站" aria-label="議員站"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.500" r="3"/><path d="M7 14c.5-2.500 2-4 5-4s4.500 1.500 5 4M4.500 14h15l-1.500 3H6zM8 17v4h8v-4"/></svg>議員站</button>
   <button type="button" role="tab" id="t-sources" data-tab="sources" aria-controls="p-sources" aria-selected="false" title="官方資料來源" aria-label="來源：官方資料來源"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/></svg>來源</button>
 </nav>
 
 <section class="band panel" id="p-mayor" role="tabpanel" aria-labelledby="t-mayor" hidden>
+  <div class="hero"><div>
   <h2>兩位市長任期內要出席哪些會議？</h2>
   <p class="lede" style="margin-top:0">市長必須或固定出席的會議，點選可看法規原文或實例。</p>
+  </div><svg class="ill" viewBox="0 0 160 106" aria-hidden="true"><path class="ln g" d="M6 102h148"/><g transform="translate(46 40) scale(1)"><path class="t" d="M-16 34c0-13 6-20 16-20s16 7 16 20z"/><path class="wh" d="M-5 14.500 0 22l5-7.500z"/><circle class="sk" r="8.500"/><path class="h1" d="M-9 -1a9 9.500 0 0 1 18 0c-3-1-6-3-8-5-2 3-6 5-10 5z"/><circle class="dk" cx="-3" cy="2" r="1"/><circle class="dk" cx="3" cy="2" r="1"/><path class="ln" d="M-2.500 5q2.500 2 5 0"/></g><g transform="translate(80 32) scale(1.1)"><path class="b" d="M-16 34c0-13 6-20 16-20s16 7 16 20z"/><path class="wh" d="M-5 14.500 0 22l5-7.500z"/><path class="h2" d="M-10 0a10 10 0 0 1 20 0v9H-10z"/><circle class="sk" r="8.500"/><path class="h2" d="M-9 -1a9 9.500 0 0 1 18 0c-3-1-6-3-8-5-2 3-6 5-10 5z"/><circle class="dk" cx="-3" cy="2" r="1"/><circle class="dk" cx="3" cy="2" r="1"/><path class="ln" d="M-2.500 5q2.500 2 5 0"/></g><g transform="translate(114 40) scale(1)"><path class="o" d="M-16 34c0-13 6-20 16-20s16 7 16 20z"/><path class="wh" d="M-5 14.500 0 22l5-7.500z"/><circle class="sk" r="8.500"/><path class="h1" d="M-9 -1a9 9.500 0 0 1 18 0c-3-1-6-3-8-5-2 3-6 5-10 5z"/><circle class="dk" cx="-3" cy="2" r="1"/><circle class="dk" cx="3" cy="2" r="1"/><path class="ln" d="M-2.500 5q2.500 2 5 0"/></g><path class="wd" d="M16 72h128l6 12H10z"/><path class="wd2" d="M24 84h112v18H24z"/><path class="wh" d="M38 64l14-2 2 10H38zM104 62l15 2v8h-17z"/><path class="t" d="M76 64h8v8h-8z"/></svg></div>
   <p class="upd">資料整理日：2026-12-01</p>
   <div class="mgrid" id="mcards"></div>
   <div class="seg" role="group" aria-label="市長" style="margin:18px 0 10px">
@@ -351,8 +363,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   </div>
 </section>
 <section class="band panel" id="p-pledge" role="tabpanel" aria-labelledby="t-pledge" hidden>
+  <div class="hero"><div>
   <h2>重點議題與重大事件追蹤</h2>
   <p class="lede" style="margin-top:0">重點議題的進度與重大事件的後續處理，只整理事實與各方說法。</p>
+  </div><svg class="ill" viewBox="0 0 160 106" aria-hidden="true"><path class="ln g" d="M6 102h148"/><path class="b2" d="M12 62h24v40H12zM40 46h24v56H40z"/><path class="wh" d="M18 70h5v5h-5zM27 70h5v5h-5zM46 54h5v5h-5zM55 54h5v5h-5zM46 66h5v5h-5zM18 82h5v5h-5z"/><path class="o" d="M66 102l12-34h6l12 34z"/><path class="wh" d="M74.500 78h13l2.500 7H72zM69 93h24l1.500 4.500h-27z"/><circle class="lens" cx="112" cy="46" r="25"/><circle class="b ring" cx="112" cy="46" r="25"/><path class="hd" d="M130 65l16 20"/><path class="r" d="M109 32h6l-1 17h-4z"/><circle class="r" cx="112" cy="56" r="3.200"/></svg></div>
   <p class="upd">整理日：2026-12-01</p>
   <nav class="tabs2" role="tablist" aria-label="市長">
     <button role="tab" data-pv="tp" aria-selected="true">蔣萬安・台北</button>
@@ -364,8 +378,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 </section>
 
 <section class="band panel" id="p-promise" role="tabpanel" aria-labelledby="t-promise" hidden>
+  <div class="hero"><div>
   <h2>選前政見追蹤</h2>
   <p class="lede" style="margin-top:0">兩人選前提出的政見、承諾時程與追蹤點。</p>
+  </div><svg class="ill" viewBox="0 0 160 106" aria-hidden="true"><path class="ln g" d="M6 102h148"/><path class="wd" d="M44 16h66a5 5 0 0 1 5 5v81H39V21a5 5 0 0 1 5-5z"/><path class="wh" d="M47 26h60v70H47z"/><path class="b" d="M62 10h30v12H62z"/><path class="tk" d="M54 42l4 4 7-8M54 60l4 4 7-8"/><rect class="bx" x="54" y="75" width="10" height="10" rx="2"/><path class="gl" d="M72 43h27M72 61h22M72 80h27"/><path class="o" d="M122 92l6-44h9l-6 44-6 8z"/><path class="r" d="M128 48l1-7h9l-1 7z"/><path class="t" d="M10 102c0-16 4-24 12-28 6 6 9 16 8 28z"/></svg></div>
   <p class="upd">政見整理日：2026-12-01</p>
   <nav class="tabs2" role="tablist" aria-label="市長">
     <button role="tab" data-pv2="tp" aria-selected="true">蔣萬安・台北</button>
@@ -389,8 +405,10 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 </section>
 
 <section class="band panel" id="p-district" role="tabpanel" aria-labelledby="t-district" hidden>
-  <h2>我的選區議員：他們在審什麼案子？</h2>
-  <p class="lede" style="margin-top:0">選你住的行政區，看這一區議員審過、提過、質詢過的案子。</p>
+  <div class="hero"><div>
+  <h2>議員站</h2>
+  <p class="lede" style="margin-top:0">看看議員在做什麼：選你住的行政區，查他們審過、提過、質詢過的案子。</p>
+  </div><svg class="ill" viewBox="0 0 160 106" aria-hidden="true"><path class="ln g" d="M6 102h148"/><path class="cl" d="M14 14h42a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5H42l-7 8-1-8H14a5 5 0 0 1-5-5V19a5 5 0 0 1 5-5z"/><path class="gl" d="M18 24h34M18 32h22"/><path class="t" d="M110 10h34a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5h-18l-8 8v-8h-8a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z"/><path class="wl" d="M118 24l6 6 12-12"/><g transform="translate(82 44) scale(1.25)"><path class="b" d="M-16 34c0-13 6-20 16-20s16 7 16 20z"/><path class="wh" d="M-5 14.500 0 22l5-7.500z"/><path class="h2" d="M-10 0a10 10 0 0 1 20 0v9H-10z"/><circle class="sk" r="8.500"/><path class="h2" d="M-9 -1a9 9.500 0 0 1 18 0c-3-1-6-3-8-5-2 3-6 5-10 5z"/><circle class="dk" cx="-3" cy="2" r="1"/><circle class="dk" cx="3" cy="2" r="1"/><path class="ln" d="M-2.500 5q2.500 2 5 0"/></g><path class="wd" d="M52 74h60l-4 9H56z"/><path class="wd2" d="M58 83h48l-3 19H61z"/><circle class="o" cx="82" cy="92" r="5"/><path class="ln" d="M66 74c0-6 2-8 6-10"/><circle class="dk" cx="73" cy="63" r="2.800"/><g transform="translate(22 82) scale(0.6)"><path class="o" d="M-16 34c0-13 6-20 16-20s16 7 16 20z"/><path class="wh" d="M-5 14.500 0 22l5-7.500z"/><circle class="sk" r="8.500"/><path class="h1" d="M-9 -1a9 9.500 0 0 1 18 0c-3-1-6-3-8-5-2 3-6 5-10 5z"/><circle class="dk" cx="-3" cy="2" r="1"/><circle class="dk" cx="3" cy="2" r="1"/><path class="ln" d="M-2.500 5q2.500 2 5 0"/></g><g transform="translate(140 82) scale(0.6)"><path class="t" d="M-16 34c0-13 6-20 16-20s16 7 16 20z"/><path class="wh" d="M-5 14.500 0 22l5-7.500z"/><path class="h2" d="M-10 0a10 10 0 0 1 20 0v9H-10z"/><circle class="sk" r="8.500"/><path class="h2" d="M-9 -1a9 9.500 0 0 1 18 0c-3-1-6-3-8-5-2 3-6 5-10 5z"/><circle class="dk" cx="-3" cy="2" r="1"/><circle class="dk" cx="3" cy="2" r="1"/><path class="ln" d="M-2.500 5q2.500 2 5 0"/></g></svg></div>
   <p class="upd" id="upd">資料整理日：2026-11-30（週一）</p>
   <div class="pick">
     <div class="seg" role="group" aria-label="城市">
@@ -424,7 +442,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   ・這是 2026-11-30 的整理版本，不會自動更新。連結指向原始報導或官方頁面，網站改版時可能失效。</p>
 </section>
 <main class="band panel" id="p-schedule" role="tabpanel" aria-labelledby="t-schedule" hidden>
+  <div class="hero"><div>
   <h2>會期一覽</h2>
+  </div><svg class="ill" viewBox="0 0 160 106" aria-hidden="true"><path class="ln g" d="M6 102h148"/><rect class="wh" x="30" y="22" width="86" height="76" rx="6"/><path class="b" d="M36 18h74a6 6 0 0 1 6 6v16H30V24a6 6 0 0 1 6-6z"/><path class="hd" d="M50 12v12M96 12v12"/><path class="b2" d="M40 50h11v9H40zM57 50h11v9H57zM74 50h11v9H74zM40 66h11v9H40zM91 66h11v9H91zM40 82h11v9H40zM57 82h11v9H57z"/><path class="t" d="M57 66h11v9H57z"/><path class="o" d="M91 50h11v9H91z"/><path class="r" d="M74 66h11v9H74z"/><circle class="t" cx="122" cy="80" r="22"/><circle class="wh" cx="122" cy="80" r="16"/><path class="ln" d="M122 70v10l7 5"/></svg></div>
   <div class="gantt" aria-label="三機關會期條">
     <div class="gwrap" id="gwrap">
       <div class="months"><span></span><div class="mscale" id="mscale"></div></div>
@@ -454,7 +474,9 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   <p class="note">狀態標示：<b>已完成</b>＝已發生並有報導；<b>已排定</b>＝議會或院會已決議；<b>依法/慣例</b>＝依法規或往例推估，尚待官方公告。日期以各機關議事日程為準，臨時會可能隨時加開。</p>
 </main>
 <section class="band panel" id="p-sources" role="tabpanel" aria-labelledby="t-sources" hidden>
+  <div class="hero"><div>
   <h2>官方資料來源</h2>
+  </div><svg class="ill" viewBox="0 0 160 106" aria-hidden="true"><path class="ln g" d="M6 102h148"/><path class="t" d="M22 82h72v18H22z"/><path class="o" d="M30 64h62v18H30z"/><path class="b" d="M24 46h66v18H24z"/><path class="wh" d="M30 87h14v8H30zM38 69h14v8H38zM32 51h14v8H32z"/><path class="wh pp" d="M98 26h34l14 14v62H98z"/><path class="b2" d="M132 26l14 14h-14z"/><path class="gl" d="M106 52h30M106 62h30M106 72h20"/><circle class="r" cx="130" cy="88" r="7"/><path class="wl" d="M126.500 88l2.500 2.500 4.500-5"/></svg></div>
   <p class="upd">連結檢查日：2026-11-30</p>
   <div class="tools">
     <div class="tl" style="--c:var(--ly)"><h3>立法院</h3><ul>

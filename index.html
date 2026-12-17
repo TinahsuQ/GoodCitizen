@@ -101,10 +101,18 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 .yr li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:6px 0;font-size:15px}
 .yr li span{font-weight:700;white-space:nowrap}
 @media(max-width:600px){.mt .r{grid-template-columns:minmax(0,1fr)}.mt .r.h{display:none}.yr li{grid-template-columns:minmax(0,1fr);gap:0}}
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;background:var(--bg);border-bottom:2px solid var(--ink);padding:10px max(5vw,16px) 0;max-width:1240px;margin:16px auto 0}
-.tabs button{flex:none;font:700 16px "Noto Sans TC";min-height:48px;padding:0 18px;border:0;border-radius:8px 8px 0 0;background:transparent;color:var(--mute);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+/* 底部固定主分頁 */
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;background:var(--bg);border-top:1px solid var(--rule);box-shadow:0 -4px 16px rgb(0 0 0/.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.tabs button{flex:1 1 0;max-width:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;padding:4px 0;border:0;border-radius:10px;background:transparent;color:var(--mute);font:500 13px/1.2 "Noto Sans TC",system-ui,sans-serif;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{color:var(--ink);font-weight:700;background:var(--card);box-shadow:inset 0 3px 0 var(--now)}
+.tabs button:active{background:var(--rule)}
 .tabs button:focus-visible,.subtabs button:focus-visible{outline:3px solid var(--ly);outline-offset:-3px}
+.chip,.subtabs button,.tabs2 button,.star{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.subtabs,.tabs2{position:sticky;top:0;z-index:5;background:var(--bg)}
+#p-mayor .subtabs{padding-top:8px;padding-bottom:8px}
+#p-promise .tabs2{z-index:6}#p-promise .subtabs{top:42px;padding-top:8px;padding-bottom:8px}
 .subtabs{display:flex;gap:6px;margin:6px 0 16px;padding-bottom:4px;overflow-x:auto;scrollbar-width:thin}
 .subtabs button{flex:none;font:500 15px "Noto Sans TC";min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
 .subtabs button[aria-selected=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink);font-weight:700}
@@ -174,7 +182,7 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 </style>
 </head>
 <body>
-<header class="band" style="padding-bottom:0">
+<header class="band panel" id="p-today" role="tabpanel" aria-labelledby="t-today">
   <h1>雙北市民監督站：市長、議會、立法院</h1>
   <p class="lede">市長、議會、立法院在做什麼，每筆都附出處與日期。</p>
   <div class="topbar">
@@ -305,15 +313,16 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
   </div>
 </header>
 <nav class="tabs" role="tablist" aria-label="主分頁">
-  <button role="tab" id="t-mayor" data-tab="mayor" aria-selected="true">雙首長會議</button>
-  <button role="tab" id="t-promise" data-tab="promise" aria-selected="false">選前政見</button>
-  <button role="tab" id="t-pledge" data-tab="pledge" aria-selected="false">議題・事件</button>
-  <button role="tab" id="t-schedule" data-tab="schedule" aria-selected="false">議會・立院日程</button>
-  <button role="tab" id="t-district" data-tab="district" aria-selected="false">我的選區議員</button>
-  <button role="tab" id="t-sources" data-tab="sources" aria-selected="false">官方資料來源</button>
+  <button type="button" role="tab" id="t-today" data-tab="today" aria-controls="p-today" aria-selected="true" title="今日焦點" aria-label="今日：今日焦點"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>今日</button>
+  <button type="button" role="tab" id="t-mayor" data-tab="mayor" aria-controls="p-mayor" aria-selected="false" title="雙首長會議" aria-label="會議：雙首長會議"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2.5-6 6-6s6 2 6 6M16 5.5a3 3 0 0 1 0 5M18 14.5c2 .8 3 2.700 3 5.500"/></svg>會議</button>
+  <button type="button" role="tab" id="t-promise" data-tab="promise" aria-controls="p-promise" aria-selected="false" title="選前政見" aria-label="政見：選前政見"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8.500 9l1.500 1.500L12.500 8M8.500 15l1.500 1.500 2.500-2.500M15 9.500h1.500M15 15.500h1.500"/></svg>政見</button>
+  <button type="button" role="tab" id="t-pledge" data-tab="pledge" aria-controls="p-pledge" aria-selected="false" title="議題・事件" aria-label="議題：議題・事件"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h11l-2 4 2 4H6"/></svg>議題</button>
+  <button type="button" role="tab" id="t-schedule" data-tab="schedule" aria-controls="p-schedule" aria-selected="false" title="議會・立院日程" aria-label="日程：議會・立院日程"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>日程</button>
+  <button type="button" role="tab" id="t-district" data-tab="district" aria-controls="p-district" aria-selected="false" title="我的選區議員" aria-label="選區：我的選區議員"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.400"/></svg>選區</button>
+  <button type="button" role="tab" id="t-sources" data-tab="sources" aria-controls="p-sources" aria-selected="false" title="官方資料來源" aria-label="來源：官方資料來源"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.700-5.700L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.700 5.700L12 17"/></svg>來源</button>
 </nav>
 
-<section class="band panel" id="p-mayor" role="tabpanel" aria-labelledby="t-mayor">
+<section class="band panel" id="p-mayor" role="tabpanel" aria-labelledby="t-mayor" hidden>
   <h2>兩位市長任期內要出席哪些會議？</h2>
   <p class="lede" style="margin-top:0">市長必須或固定出席的會議，點選可看法規原文或實例。</p>
   <p class="upd">資料整理日：2026-12-01</p>
@@ -624,7 +633,7 @@ function render(){
   const on=stars.has(e.id);
   h+=`<div class="ev${past?" past":""}"><div class="t">${when}</div><div><h3><span class="tag" style="background:${ORG[e.o].c}">${ORG[e.o].n}</span><a class="ra" href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a></h3>${e.x?`<p class="x" title="點一下看全文">${esc(e.x)}</p>`:""}<p class="mlinks"><span class="st ${e.s}">${ST[e.s]}</span><a href="${esc(e.u)}" target="_blank" rel="noopener">${e.s==="done"?"這場會議的紀錄":"相關報導"} ↗</a><a href="${OFF[e.o][1]}" target="_blank" rel="noopener">${OFF[e.o][0]} ↗</a></p></div><button class="star" data-id="${e.id}" aria-pressed="${on}" aria-label="${on?"取消追蹤":"追蹤"}：${esc(e.t)}">${on?"★":"☆"}</button></div>`}
  list.innerHTML=h}
-document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
+document.querySelectorAll(".chip[data-f]").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;document.querySelectorAll(".chip[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
 document.getElementById("q").addEventListener("input",e=>{Q=e.target.value;render()});
 list.addEventListener("click",e=>{const x=e.target.closest(".x");if(x){x.classList.toggle("on");return}const b=e.target.closest(".star");if(!b)return;const id=b.dataset.id;stars.has(id)?stars.delete(id):stars.add(id);save();render()});
 render();
@@ -1100,16 +1109,23 @@ document.getElementById("pcat").addEventListener("click",e=>{const b=e.target.cl
 document.getElementById("plist").addEventListener("click",e=>{const b=e.target.closest("[data-p]");if(!b)return;const id=b.dataset.p;pstars.has(id)?pstars.delete(id):pstars.add(id);try{localStorage.setItem("pledgeStars",JSON.stringify([...pstars]))}catch(_){}drawP()});
 showPV("tp");showPV2("tp");
 /* ===== 主分頁 ===== */
-const TABS=["mayor","promise","pledge","schedule","district","sources"];
-function showTab(t,push){if(!TABS.includes(t))t="mayor";
- TABS.forEach(x=>{document.getElementById("p-"+x).hidden=x!==t;document.getElementById("t-"+x).setAttribute("aria-selected",x===t)});
+const TABS=["today","mayor","promise","pledge","schedule","district","sources"];
+const tabY={};let curTab=null;
+/* 每個分頁記住自己的捲動位置；再點一次目前分頁會回到最上面 */
+function showTab(t,push){if(!TABS.includes(t))t="today";
+ if(t===curTab){if(push)scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});return}
+ if(curTab)tabY[curTab]=scrollY;curTab=t;
+ TABS.forEach(x=>{const on=x===t,b=document.getElementById("t-"+x);document.getElementById("p-"+x).hidden=!on;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ scrollTo(0,tabY[t]||0);
  if(push){try{history.replaceState(null,"","#"+t)}catch(_){}}}
 document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab,true)));
+/* 上方子分頁點選後自動捲到看得見的位置 */
+document.addEventListener("click",e=>{const b=e.target.closest(".subtabs button,.tabs2 button");if(!b||!b.isConnected)return;const n=b.parentElement;n.scrollTo({left:b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2,behavior:"smooth"})});
 document.querySelector(".tabs").addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
  const i=TABS.findIndex(x=>document.getElementById("t-"+x).getAttribute("aria-selected")==="true");
  const n=TABS[(i+(e.key==="ArrowRight"?1:TABS.length-1))%TABS.length];showTab(n,true);document.getElementById("t-"+n).focus()});
 addEventListener("hashchange",()=>showTab(location.hash.slice(1)));
-showTab(location.hash.slice(1)||"mayor");
+showTab(location.hash.slice(1)||"today");
 /* 四年行事曆 */
 const yrs=[2027,2028,2029,2030];
 const roc=y=>y-1911;

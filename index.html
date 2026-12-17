@@ -120,6 +120,14 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 .today b{color:var(--now)}.today ul{list-style:none;margin:6px 0 0;padding:0}
 .today li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;padding:4px 0;font-size:15px}
 .today li span{font-weight:700}.today a{color:var(--mute);font-size:13px;margin-left:6px;white-space:nowrap}
+.today>b{font:800 22px/1.2 "Noto Serif TC",serif}
+.today .fx{list-style:none;margin:8px 0 0;padding:0}
+.today .fx li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--rule)}
+.today .fx li:first-child{border-top:0}
+.fx strong{font-size:17px;line-height:1.4}.fx li>span{font-size:14px;line-height:1.7}
+.fx p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.more{border-top:1px solid var(--rule)}.more>summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:44px;display:list-item;padding:10px 0}
+.ev .x{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;cursor:pointer}.ev .x.on{display:block}
 .mtg .last{display:block;font-size:13px;font-weight:700;margin-top:6px}
 .cmpt{border-top:2px solid var(--ink)}
 .cr{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
@@ -168,16 +176,26 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 <body>
 <header class="band" style="padding-bottom:0">
   <h1>雙北市民監督站：市長、議會、立法院</h1>
-  <p class="lede">依官方法規與主要媒體報導整理。分頁查看兩位市長要開的會、議會與立法院日程、你選區的議員紀錄；每筆都附原始連結和日期。</p>
+  <p class="lede">市長、議會、立法院在做什麼，每筆都附出處與日期。</p>
   <div class="topbar">
-    <p class="stamp">資料更新：<b>2026-12-17（週四）07:41</b> 台北時間</p>
+    <p class="stamp">資料更新：<b>2026-12-17（週四）15:25</b> 台北時間</p>
     <div class="today">
-      <b>今日市長動態・12/17</b>
+      <b>今日焦點・12/17</b>
+      <ol class="fx">
+        <li><span>新北</span><div><strong>民進黨團推張錦豪參選新北議長</strong><p>副議長人選授權他跨黨派協商；國民黨由蔣根煌、陳鴻源參選，12/25投票。<a href="https://newtalk.tw/news/view/2026-12-17/1077501" target="_blank" rel="noopener">新頭殼 12/17 13:16 ↗</a></p></div></li>
+        <li><span>台北</span><div><strong>國民黨陳炳甫爭取各黨支持選台北市議長</strong><p>已請求拜會民眾黨團、黃國昌與柯文哲；國民黨28席未過半，12/25投票。<a href="https://www.cna.com.tw/news/aloc/202612170113.aspx" target="_blank" rel="noopener">中央社 12/17 12:39 ↗</a></p></div></li>
+        <li><span>台北</span><div><strong>夏莉絲幼兒園第二次退費調解會排在今天</strong><p>結果尚未查到。今日也尚未查到市長蔣萬安主持會議的報導。<a href="https://www.cna.com.tw/news/aloc/202611270176.aspx" target="_blank" rel="noopener">中央社 11/27 ↗</a></p></div></li>
+        <li><span>新北</span><div><strong>侯友宜出席新店榮工廠都更案單元2拆除動工</strong><p>規劃興建新店第二運動中心。今日尚未查到市長主持會議的報導。<a href="https://udn.com/news/story/7323/9945886" target="_blank" rel="noopener">聯合報 12/17 12:51 ↗</a></p></div></li>
+        <li><span>立法院</span><div><strong>司法院坦承台中詐欺案主嫌交保，救濟程序有瑕疵</strong><p>把準抗告誤為抗告、延誤程序，承諾檢討；法務部已三度函請推動修法。<a href="https://www.cna.com.tw/news/asoc/202612170119.aspx" target="_blank" rel="noopener">中央社 12/17 12:55 ↗</a></p></div></li>
+      </ol>
+      <details class="more"><summary>今日完整內容（下午3:25整理）</summary>
       <ul>
-        <li><span>台北</span><div>今日尚未查到市長主持會議的報導（本次更新為早上7時41分，公開行程也還沒查到）。今天的已知日程：台北市法務局先前表示，夏莉絲幼兒園退費爭議第二次調解會排在今天，處理請求逾10萬元或仍待釐清的案件；報導未寫開會時間，結果尚未查到。<a href="https://www.cna.com.tw/news/aloc/202611270176.aspx" target="_blank" rel="noopener">中央社 11/27 ↗</a> 議長選舉（12/25）：國民黨推陳炳甫、葉林傳；陳炳甫表示已排定拜訪民眾黨議員爭取支持，與柯文哲、黃國昌會面的時間未定。議員汪志冰羈押中，無法在12/25宣誓就職；市議會說明會依宣誓條例另訂日期，最遲應在議會成立大會後第二個定期會閉會前補行。<a href="https://news.ltn.com.tw/news/politics/paper/1782593" target="_blank" rel="noopener">自由時報 12/17 05:30 ↗</a> 雙城論壇後續：論壇12/16結束。蔣萬安表示不管未來四年環境如何，論壇基本上會持續；陸委會表示近日共軍機艦擾台並未減少，論壇能否改善兩岸關係由社會公評。<a href="https://udn.com/news/story/125094/9944802" target="_blank" rel="noopener">經濟日報（聯合報網站）12/17 01:59 ↗</a> 民進黨發言人吳崢質疑蔣萬安用「對峙」形容兩岸情勢，認為是中共單方面派機艦侵擾；報導未收錄北市府對這項批評的回應。<a href="https://news.ltn.com.tw/news/politics/paper/1782606" target="_blank" rel="noopener">自由時報 12/17 05:30 ↗</a></div></li>
-        <li><span>新北</span><div>今日尚未查到市長主持會議的報導（本次更新為早上7時41分，公開行程也還沒查到）。今天中午12時：民進黨團在議會開會決定議長參選人。<a href="https://www.chinatimes.com/realtimenews/20261216003234-260407" target="_blank" rel="noopener">中時 12/16 15:22 ↗</a> 12/16下午再協商仍無結果，黨團總召陳永福表示會前會再和張維倩、李余典、張錦豪協商，不辦假投票，副議長尋求跨黨派合作。<a href="https://news.ltn.com.tw/news/politics/breakingnews/5674965" target="_blank" rel="noopener">自由時報 12/16 20:42 ↗</a> 小內閣：報導指李四川預計12/19以書面新聞稿公布名單、不開記者會，首長12/25就職典禮亮相；並引知情人士說法，指黃國昌不會加入、女性首長約占三分之一。現任副市長劉和然可能留任一事，李四川辦公室尚未證實。<a href="https://news.nextapple.com/politics/20261217/77AF7A10F0CCC8A209708EBD4E68C181" target="_blank" rel="noopener">壹蘋 12/17 00:01 ↗</a> 精神護理之家與營養午餐：民進黨團質疑市府監督不足，議員李宇翔要求市府明年1月議會審預算期間專案報告。衛生局表示，今年7月兩次稽查精神護理之家發現異常、9月主動移送地檢署，之後會擴大無預警聯合稽查；侯友宜表示午餐業者「新北食品」已改善完畢、會嚴格稽查。<a href="https://news.ltn.com.tw/news/NewTaipei/paper/1782629" target="_blank" rel="noopener">自由時報 12/17 05:30 ↗</a></div></li>
-        <li><span>立法院</span><div>今天的委員會預報：司法及法制委員會邀司法院秘書長、法務部長，就重大詐欺及毒品案件的強制處分審查與科技監控專題報告；內政委員會原排逐條審災害防救法。議程可能異動，以立法院公告為準。<a href="https://n.yam.com/Article/20261212622580" target="_blank" rel="noopener">報新聞（蕃新聞轉載）12/12 ↗</a> 昨天（12/16）三個委員會的結果：一、內政委員會已審完災害防救法條文，海嘯、堰塞湖列為天然災害，公務機關要設災防長，公所要設防災協作中心，並增訂全年最多5日的災後復原假；全案還沒送出委員會，要先辦公聽會再審。國民黨立委王鴻薇等人擔心增加縣市人事經費，內政部長劉世芳表示災防輔導員的人事費由中央負責。<a href="https://www.cna.com.tw/news/aipl/202612160238.aspx" target="_blank" rel="noopener">中央社 12/16 17:01 ↗</a> 二、外交及國防委員會同意國安局6案、國防部28案115年度預算解凍，提報院會；國安局116年度預算完成詢答、另擇期審查，提案今天下午5時截止。<a href="https://n.yam.com/Article/20261217369772" target="_blank" rel="noopener">報新聞（蕃新聞轉載）12/17 01:24 ↗</a> 三、經濟委員會初審中小企業發展條例，研發投資抵減、加薪租稅優惠等8條保留，交黨團協商。<a href="https://tw.news.yahoo.com/%E7%AB%8B%E9%99%A2%E5%88%9D%E5%AF%A9%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E7%99%BC%E5%B1%95%E6%A2%9D%E4%BE%8B-%E7%A0%94%E7%99%BC%E6%8A%95%E8%B3%87%E6%8A%B5%E6%B8%9B%E7%AD%89%E9%97%9C%E9%8D%B5%E6%A2%9D%E6%96%87%E4%BF%9D%E7%95%99%E5%8D%94%E5%95%86-105834389.html" target="_blank" rel="noopener">中央社（Yahoo轉載）12/16 18:58 ↗</a></div></li>
+        <li><span>台北</span><div>今日尚未查到市長主持會議的報導（截至下午3時25分，公開行程也還沒查到）。議長選舉最新：國民黨陳炳甫表示，會向民眾黨、新黨及無黨籍議員徐立信等爭取支持，已請求拜會民眾黨團與黃國昌、柯文哲；對藍營禮讓副議長的傳聞，他說不清楚。傳將接任國民黨台北市黨部主委的民政局長陳永德表示，會評估以黨對黨方式與民眾黨協商。<a href="https://www.cna.com.tw/news/aloc/202612170113.aspx" target="_blank" rel="noopener">中央社 12/17 12:39 ↗</a> 陳炳甫並說，若首輪無人過半、第二輪改採多數決，國民黨不一定需要民眾黨6票；黨內尚未討論藍白合。<a href="https://udn.com/news/story/125082/9945695" target="_blank" rel="noopener">聯合報 12/17 11:44 ↗</a> 今天的已知日程：台北市法務局先前表示，夏莉絲幼兒園退費爭議第二次調解會排在今天，處理請求逾10萬元或仍待釐清的案件；報導未寫開會時間，結果尚未查到。<a href="https://www.cna.com.tw/news/aloc/202611270176.aspx" target="_blank" rel="noopener">中央社 11/27 ↗</a> 議長選舉（12/25）：國民黨推陳炳甫、葉林傳；陳炳甫表示已排定拜訪民眾黨議員爭取支持，與柯文哲、黃國昌會面的時間未定。議員汪志冰羈押中，無法在12/25宣誓就職；市議會說明會依宣誓條例另訂日期，最遲應在議會成立大會後第二個定期會閉會前補行。<a href="https://news.ltn.com.tw/news/politics/paper/1782593" target="_blank" rel="noopener">自由時報 12/17 05:30 ↗</a> 雙城論壇後續：論壇12/16結束。蔣萬安表示不管未來四年環境如何，論壇基本上會持續；陸委會表示近日共軍機艦擾台並未減少，論壇能否改善兩岸關係由社會公評。<a href="https://udn.com/news/story/125094/9944802" target="_blank" rel="noopener">經濟日報（聯合報網站）12/17 01:59 ↗</a> 民進黨發言人吳崢質疑蔣萬安用「對峙」形容兩岸情勢，認為是中共單方面派機艦侵擾；報導未收錄北市府對這項批評的回應。<a href="https://news.ltn.com.tw/news/politics/paper/1782606" target="_blank" rel="noopener">自由時報 12/17 05:30 ↗</a></div></li>
+        <li><span>新北</span><div>今日尚未查到市長主持會議的報導（截至下午3時25分）。侯友宜今天出席新店榮工廠都更案單元2拆除動工典禮：單元2約6.46公頃，是全區最大的更新單元，將留設約1.1公頃公園綠地，回饋新店第二運動中心約3,230坪、公共化幼兒園約560坪、日間照護中心270坪；他要求團隊如期、如質完成，並說升格以來核准都更案逾1,700件。<a href="https://udn.com/news/story/7323/9945886" target="_blank" rel="noopener">聯合報 12/17 12:51 ↗</a> 議長選舉結果：民進黨團中午決議推張錦豪參選議長，李余典、張維倩退出提名競爭；副議長授權張錦豪協商，不排除與無黨籍、民眾黨甚至國民黨合作。張錦豪提出議事透明、預算監督、公民參與等七項改革方向。<a href="https://news.ltn.com.tw/news/NewTaipei/breakingnews/5675590" target="_blank" rel="noopener">自由時報 12/17 13:09 ↗</a> 今晨的議長選舉預告：中午12時民進黨團在議會開會決定議長參選人。<a href="https://www.chinatimes.com/realtimenews/20261216003234-260407" target="_blank" rel="noopener">中時 12/16 15:22 ↗</a> 12/16下午再協商仍無結果，黨團總召陳永福表示會前會再和張維倩、李余典、張錦豪協商，不辦假投票，副議長尋求跨黨派合作。<a href="https://news.ltn.com.tw/news/politics/breakingnews/5674965" target="_blank" rel="noopener">自由時報 12/16 20:42 ↗</a> 小內閣：報導指李四川預計12/19以書面新聞稿公布名單、不開記者會，首長12/25就職典禮亮相；並引知情人士說法，指黃國昌不會加入、女性首長約占三分之一。現任副市長劉和然可能留任一事，李四川辦公室尚未證實。<a href="https://news.nextapple.com/politics/20261217/77AF7A10F0CCC8A209708EBD4E68C181" target="_blank" rel="noopener">壹蘋 12/17 00:01 ↗</a> 精神護理之家與營養午餐：民進黨團質疑市府監督不足，議員李宇翔要求市府明年1月議會審預算期間專案報告。衛生局表示，今年7月兩次稽查精神護理之家發現異常、9月主動移送地檢署，之後會擴大無預警聯合稽查；侯友宜表示午餐業者「新北食品」已改善完畢、會嚴格稽查。<a href="https://news.ltn.com.tw/news/NewTaipei/paper/1782629" target="_blank" rel="noopener">自由時報 12/17 05:30 ↗</a></div></li>
+        <li><span>立法院</span><div>司法及法制委員會今天聽取重大詐欺、毒品案件強制處分與科技監控專題報告，並續審法務部116年度預算。司法院秘書長高金枝坦承台中詐欺案的救濟程序有瑕疵，把準抗告誤為抗告、造成延遲，承諾檢討；她並說司法院5月已提出刑事訴訟法修正草案，目前在行政院審查。法務部長鄭銘謙指出部分法院未及時送達裁定、影響救濟時效，法務部已三次函請司法院推動修法。<a href="https://www.cna.com.tw/news/asoc/202612170119.aspx" target="_blank" rel="noopener">中央社 12/17 12:55 ↗</a> 委員也質疑基隆16億元運毒案被告三度未被羈押；鄭銘謙說不能替法官回答，基隆地院先前表示考量被告有固定住所等情，認為不羈押也能確保審理。<a href="https://udn.com/news/story/7321/9945581" target="_blank" rel="noopener">聯合報 12/17 11:15 ↗</a> 法務部提出三項科技監控措施：風險分級、自動語音提醒、AI分析軌跡預警。<a href="https://newtalk.tw/news/view/2026-12-17/1077435" target="_blank" rel="noopener">新頭殼 12/17 10:07 ↗</a> 教師待遇條例後續：全國代理暨代課教師產業工會肯定12/16初審方向，但呼籲建立代理教師的補償機制。<a href="https://www.cna.com.tw/news/ahel/202612170085.aspx" target="_blank" rel="noopener">中央社 12/17 11:32 ↗</a> 明天（12/18）院會預定處理選務缺失專案報告、曠世智能調查委員會、水庫型光電三案，是否通過由院會決定。<a href="https://news.ltn.com.tw/news/politics/breakingnews/5673242" target="_blank" rel="noopener">自由時報 12/15 13:29 ↗</a> 今晨的委員會預報：司法及法制委員會邀司法院秘書長、法務部長，就重大詐欺及毒品案件的強制處分審查與科技監控專題報告；內政委員會原排逐條審災害防救法。議程可能異動，以立法院公告為準。<a href="https://n.yam.com/Article/20261212622580" target="_blank" rel="noopener">報新聞（蕃新聞轉載）12/12 ↗</a> 昨天（12/16）三個委員會的結果：一、內政委員會已審完災害防救法條文，海嘯、堰塞湖列為天然災害，公務機關要設災防長，公所要設防災協作中心，並增訂全年最多5日的災後復原假；全案還沒送出委員會，要先辦公聽會再審。國民黨立委王鴻薇等人擔心增加縣市人事經費，內政部長劉世芳表示災防輔導員的人事費由中央負責。<a href="https://www.cna.com.tw/news/aipl/202612160238.aspx" target="_blank" rel="noopener">中央社 12/16 17:01 ↗</a> 二、外交及國防委員會同意國安局6案、國防部28案115年度預算解凍，提報院會；國安局116年度預算完成詢答、另擇期審查，提案今天下午5時截止。<a href="https://n.yam.com/Article/20261217369772" target="_blank" rel="noopener">報新聞（蕃新聞轉載）12/17 01:24 ↗</a> 三、經濟委員會初審中小企業發展條例，研發投資抵減、加薪租稅優惠等8條保留，交黨團協商。<a href="https://tw.news.yahoo.com/%E7%AB%8B%E9%99%A2%E5%88%9D%E5%AF%A9%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E7%99%BC%E5%B1%95%E6%A2%9D%E4%BE%8B-%E7%A0%94%E7%99%BC%E6%8A%95%E8%B3%87%E6%8A%B5%E6%B8%9B%E7%AD%89%E9%97%9C%E9%8D%B5%E6%A2%9D%E6%96%87%E4%BF%9D%E7%95%99%E5%8D%94%E5%95%86-105834389.html" target="_blank" rel="noopener">中央社（Yahoo轉載）12/16 18:58 ↗</a></div></li>
       </ul>
+      </details>
+      <details class="more"><summary>過去動態（12/3～12/16）</summary>
       <details style="margin-top:6px"><summary style="cursor:pointer;font-size:14px;color:var(--mute)">昨日（12/16）動態</summary>
       <ul>
         <li><span>台北</span><div>上午蔣萬安出席第17屆台北上海雙城論壇主論壇（晶華酒店）並致詞；除論壇外，今日尚未查到他主持市府會議的報導。結果：兩市簽署時尚、交通兩份合作備忘錄，由北市產業局副局長吳欣珮、交通局副局長葉梓銓與上海對口官員簽署。蔣萬安表示不論環境如何論壇都會續辦，並說兩岸飛機、船艦對峙越少，和平對話的共好就越多；會後被問共機擾台，他說對任何升高緊張的行為都嚴厲譴責。<a href="https://www.cna.com.tw/news/aipl/202612160115.aspx" target="_blank" rel="noopener">中央社 12/16 12:26 ↗</a><a href="https://udn.com/news/story/125094/9943124" target="_blank" rel="noopener">聯合報 12/16 11:11 ↗</a> 中央說法：陸委會表示近幾天共軍機艦擾台並未減少，中共從未停止對台武力威嚇，論壇能否改善兩岸關係應由社會評斷。<a href="https://www.cna.com.tw/news/acn/202612160243.aspx" target="_blank" rel="noopener">中央社 12/16 17:06 ↗</a> 對盧山致詞提到「兩岸一家親」，蔣萬安回應論壇秉持對等、尊嚴、善意、互惠。<a href="https://udn.com/news/story/125094/9943169" target="_blank" rel="noopener">聯合報 12/16 11:28 ↗</a> 世代共好協會理事長張育萌質疑他推翻2022年「中共不再擾台才辦論壇」的承諾；報導未收錄市府對這項質疑的直接回應。<a href="https://news.ltn.com.tw/news/politics/breakingnews/5674365" target="_blank" rel="noopener">自由時報 12/16 13:09 ↗</a> 議長選舉（12/25）：國民黨登記截止，只有陳炳甫、葉林傳登記正副議長，12/18不辦初選投票。新議會61席：國民黨28、民進黨23、民眾黨6、無黨籍2、社民黨1、新黨1，沒有政黨過半。民進黨擬推劉耀仁、洪健益；民眾黨團總召林珍羽表示團進團出、不排除任何合作。<a href="https://www.cna.com.tw/news/aloc/202612160286.aspx" target="_blank" rel="noopener">中央社 12/16 17:51 ↗</a> 國民黨議員汪志冰被檢方指控涉嫌詐領助理費，士林地院今天裁定羈押禁見；案件在偵查中、尚未判決，報導未收錄她的答辯。<a href="https://udn.com/news/story/7321/9944125" target="_blank" rel="noopener">聯合報 12/16 16:51 ↗</a> 若她屆時無法出席，投票總數為60席，過半仍需31席。<a href="https://www.ettoday.net/news/20261216/3289869.htm" target="_blank" rel="noopener">ETtoday 12/16 16:31 ↗</a> 今晨的行程預告：上午9時：第17屆台北上海雙城論壇主論壇在晶華酒店開幕，先由台北市副市長林奕華、上海市副市長盧山致詞；9時45分蔣萬安主題演講，9時55分簽署備忘錄，之後蔣萬安致詞，預計10時15分結束，主持人為陶晶瑩。<a href="https://www.chinatimes.com/realtimenews/20261216000058-260407" target="_blank" rel="noopener">中時 12/16 00:09 ↗</a> 兩市預計簽署時尚產業、交通經驗交流兩份備忘錄，另有水治理、職業技能培訓、智護健康三場分論壇。<a href="https://www.ctee.com.tw/news/20261216700158-439901" target="_blank" rel="noopener">工商時報 12/16 03:00 ↗</a> 聯合報報導，蔣萬安講稿主軸是兩岸對話不能中斷、維繫官方交流管道；盧山表示會落實備忘錄，並提到要了解台北1999專線的經驗。<a href="https://udn.com/news/story/125094/9942425" target="_blank" rel="noopener">聯合報 12/16 00:14 ↗</a> 前一晚（12/15）：市府在圓山大飯店設宴，蔣萬安與盧山致詞並互贈禮物，蔣萬安表示會繼續走對話這條路。<a href="https://udn.com/news/story/125094/9942355" target="_blank" rel="noopener">聯合報 12/16 00:00 ↗</a> 小內閣總辭補充：共29位首長（3位副市長、26位一級機關政務首長）總辭；民政局長陳永德證實不留任。蔣萬安表示未來可能重組、人才不分黨派，有調整會再說明；新名單尚未公布。<a href="https://udn.com/news/story/7323/9942330" target="_blank" rel="noopener">聯合報 12/16 00:00 ↗</a></div></li>
@@ -282,6 +300,7 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
         <li><span>行政院</span><div>普發現金2萬元特別條例：發言人李慧芝12/3表示，經費約需4,700億元，今年可動用歲計賸餘僅857億元；若覆議最晚12/5提出，不覆議則12/6決定是否副署。行政院希望立法院在1/5前審完總預算，讓已編列的普發1萬元能在農曆年前發放。<a href="https://gvm.com.tw/article/135085" target="_blank" rel="noopener">遠見 12/03 14:51 ↗</a></div></li>
       </ul>
       </details>
+      </details>
     </div>
   </div>
 </header>
@@ -296,7 +315,7 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 
 <section class="band panel" id="p-mayor" role="tabpanel" aria-labelledby="t-mayor">
   <h2>兩位市長任期內要出席哪些會議？</h2>
-  <p class="lede" style="margin-top:0">任期 2026-12-25 至 2030-12-24。下表依法規與往例整理市長必須或固定出席的會議，可以點選每一項，看法規原文或去年實際開會的報導。</p>
+  <p class="lede" style="margin-top:0">市長必須或固定出席的會議，點選可看法規原文或實例。</p>
   <p class="upd">資料整理日：2026-12-01</p>
   <div class="mgrid" id="mcards"></div>
   <div class="seg" role="group" aria-label="市長" style="margin:18px 0 10px">
@@ -324,7 +343,7 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 </section>
 <section class="band panel" id="p-pledge" role="tabpanel" aria-labelledby="t-pledge" hidden>
   <h2>重點議題與重大事件追蹤</h2>
-  <p class="lede" style="margin-top:0">兩位市長分開呈現：重點議題的進度，以及重大事件的官方調查結果和市府後續處理。每筆都有日期與出處。本頁只整理事實與各方說法，不下評語。</p>
+  <p class="lede" style="margin-top:0">重點議題的進度與重大事件的後續處理，只整理事實與各方說法。</p>
   <p class="upd">整理日：2026-12-01</p>
   <nav class="tabs2" role="tablist" aria-label="市長">
     <button role="tab" data-pv="tp" aria-selected="true">蔣萬安・台北</button>
@@ -337,7 +356,7 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 
 <section class="band panel" id="p-promise" role="tabpanel" aria-labelledby="t-promise" hidden>
   <h2>選前政見追蹤</h2>
-  <p class="lede" style="margin-top:0">兩位市長選前公開提出的政見，標明提出日期與出處、承諾時程，以及之後該在哪裡追蹤進度。狀態以 2026-12-01 為準；兩人都還沒開始新任期。</p>
+  <p class="lede" style="margin-top:0">兩人選前提出的政見、承諾時程與追蹤點。</p>
   <p class="upd">政見整理日：2026-12-01</p>
   <nav class="tabs2" role="tablist" aria-label="市長">
     <button role="tab" data-pv2="tp" aria-selected="true">蔣萬安・台北</button>
@@ -362,7 +381,7 @@ select:focus-visible{outline:3px solid var(--ly);outline-offset:2px}
 
 <section class="band panel" id="p-district" role="tabpanel" aria-labelledby="t-district" hidden>
   <h2>我的選區議員：他們在審什麼案子？</h2>
-  <p class="lede" style="margin-top:0">選你住的行政區，就會直接列出這一區第15屆議員（12月25日就職）在2025年底到2026年審過、提過、質詢過的案子。點任一筆紀錄，就會開啟那則報導或議案的原始網頁；每筆都標了發生日期、出處和發布日期。</p>
+  <p class="lede" style="margin-top:0">選你住的行政區，看這一區議員審過、提過、質詢過的案子。</p>
   <p class="upd" id="upd">資料整理日：2026-11-30（週一）</p>
   <div class="pick">
     <div class="seg" role="group" aria-label="城市">
@@ -547,7 +566,11 @@ const E=[
 ["ly","2026-12-16",null,"聯席會議初審通過教師待遇條例修正草案","併審21個版本，採教育部建議條文，不須交黨團協商。專任輔導教師納入職務加給；停聘後依法回復聘任者補發學術研究加給。加給財源各縣市意見不一，國教署表示再討論。","done","https://www.cna.com.tw/news/aipl/202612160210.aspx"],
 ["ly","2026-12-16",null,"內政委員會審完災害防救法條文，全案尚未送出委員會","多照行政院版：海嘯、堰塞湖列為天然災害，公務機關設災防長，公所設防災協作中心；並增訂全年最多5日的災後復原假。將擇日辦公聽會，再併附帶決議審查後送出委員會。","done","https://www.cna.com.tw/news/aipl/202612160238.aspx"],
 ["ly","2026-12-16",null,"外交及國防委員會：國安局6案、國防部28案預算解凍","115年度凍結案同意動支，提報院會。國安局116年度預算完成報告及詢答，另擇期審查，預算提案12/17下午5時截止收件。","done","https://n.yam.com/Article/20261217369772"],
-["ly","2026-12-16",null,"經濟委員會初審中小企業發展條例：8條保留協商","行政院版30條照案通過；基金財源、研發投資抵減、加薪租稅優惠等8條及民眾黨團提案2條保留，提報院會並交黨團協商。","done","https://tw.news.yahoo.com/%E7%AB%8B%E9%99%A2%E5%88%9D%E5%AF%A9%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E7%99%BC%E5%B1%95%E6%A2%9D%E4%BE%8B-%E7%A0%94%E7%99%BC%E6%8A%95%E8%B3%87%E6%8A%B5%E6%B8%9B%E7%AD%89%E9%97%9C%E9%8D%B5%E6%A2%9D%E6%96%87%E4%BF%9D%E7%95%99%E5%8D%94%E5%95%86-105834389.html"]
+["ly","2026-12-16",null,"經濟委員會初審中小企業發展條例：8條保留協商","行政院版30條照案通過；基金財源、研發投資抵減、加薪租稅優惠等8條及民眾黨團提案2條保留，提報院會並交黨團協商。","done","https://tw.news.yahoo.com/%E7%AB%8B%E9%99%A2%E5%88%9D%E5%AF%A9%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E7%99%BC%E5%B1%95%E6%A2%9D%E4%BE%8B-%E7%A0%94%E7%99%BC%E6%8A%95%E8%B3%87%E6%8A%B5%E6%B8%9B%E7%AD%89%E9%97%9C%E9%8D%B5%E6%A2%9D%E6%96%87%E4%BF%9D%E7%95%99%E5%8D%94%E5%95%86-105834389.html"],
+["ntp","2026-12-17",null,"民進黨團推舉張錦豪參選新北市議會議長","李余典、張維倩退出黨內提名競爭；副議長人選授權張錦豪跨黨派協商。國民黨由蔣根煌、陳鴻源參選，正副議長選舉在12/25。這是黨團程序，不是議會議程。","done","https://newtalk.tw/news/view/2026-12-17/1077501"],
+["ntp","2026-12-17",null,"侯友宜出席新店榮工廠都更案單元2拆除動工典禮","規劃興建新店第二運動中心。這是市府活動，不是議會議程。","done","https://udn.com/news/story/7323/9945886"],
+["ly","2026-12-17",null,"司法及法制委員會：重大詐欺、毒品案件科技監控專題報告","司法院坦承台中詐欺案主嫌交保、未施科技監控一案，救濟程序有瑕疵（把準抗告誤為抗告），承諾檢討；司法院5月提出的刑事訴訟法修正草案仍在行政院審查，法務部表示已三次函請推動修法。同日續審法務部116年度預算。","done","https://www.cna.com.tw/news/asoc/202612170119.aspx"],
+["tp","2026-12-17",null,"陳炳甫爭取各黨支持選議長，請求拜會民眾黨","國民黨28席未過半（31席）。陳炳甫表示已請求拜會民眾黨團與黃國昌、柯文哲，黨內尚未討論藍白合；民政局長陳永德表示會評估以黨對黨方式協商。正副議長選舉在12/25。這是政黨協商，不是議會議程。","done","https://www.cna.com.tw/news/aloc/202612170113.aspx"]
 ];
 const ev=E.map((r,i)=>({id:"e"+i,o:r[0],d:r[1],e:r[2],t:r[3],x:r[4],s:r[5],u:r[6]})).sort((a,b)=>a.d<b.d?-1:1);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -599,11 +622,11 @@ function render(){
   const end=e.e?pd(e.e):null;const past=(end||d)<today;
   const when=`${d.getMonth()+1}/${d.getDate()}<small>週${W[d.getDay()]}${end?` 至 ${end.getMonth()+1}/${end.getDate()}`:""}</small>`;
   const on=stars.has(e.id);
-  h+=`<div class="ev${past?" past":""}"><div class="t">${when}</div><div><h3><span class="tag" style="background:${ORG[e.o].c}">${ORG[e.o].n}</span><a class="ra" href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a></h3>${e.x?`<p>${esc(e.x)}</p>`:""}<p class="mlinks"><span class="st ${e.s}">${ST[e.s]}</span><a href="${esc(e.u)}" target="_blank" rel="noopener">${e.s==="done"?"這場會議的紀錄":"相關報導"} ↗</a><a href="${OFF[e.o][1]}" target="_blank" rel="noopener">${OFF[e.o][0]} ↗</a></p></div><button class="star" data-id="${e.id}" aria-pressed="${on}" aria-label="${on?"取消追蹤":"追蹤"}：${esc(e.t)}">${on?"★":"☆"}</button></div>`}
+  h+=`<div class="ev${past?" past":""}"><div class="t">${when}</div><div><h3><span class="tag" style="background:${ORG[e.o].c}">${ORG[e.o].n}</span><a class="ra" href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.t)}</a></h3>${e.x?`<p class="x" title="點一下看全文">${esc(e.x)}</p>`:""}<p class="mlinks"><span class="st ${e.s}">${ST[e.s]}</span><a href="${esc(e.u)}" target="_blank" rel="noopener">${e.s==="done"?"這場會議的紀錄":"相關報導"} ↗</a><a href="${OFF[e.o][1]}" target="_blank" rel="noopener">${OFF[e.o][0]} ↗</a></p></div><button class="star" data-id="${e.id}" aria-pressed="${on}" aria-label="${on?"取消追蹤":"追蹤"}：${esc(e.t)}">${on?"★":"☆"}</button></div>`}
  list.innerHTML=h}
 document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{F=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()}));
 document.getElementById("q").addEventListener("input",e=>{Q=e.target.value;render()});
-list.addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;const id=b.dataset.id;stars.has(id)?stars.delete(id):stars.add(id);save();render()});
+list.addEventListener("click",e=>{const x=e.target.closest(".x");if(x){x.classList.toggle("on");return}const b=e.target.closest(".star");if(!b)return;const id=b.dataset.id;stars.has(id)?stars.delete(id):stars.add(id);save();render()});
 render();
 
 /* ===== 選區議員 ===== */
@@ -866,7 +889,7 @@ const TP={
  housing:{tp:{m:[["國土計畫審議會","市長或指派副市長擔任召集人","審議國土計畫、土地使用。","tpland","未查到公開的開會日期"],["都市計畫委員會","市府一級機關","都市計畫變更審議（由市府組織自治條例設置）。","tporg","未查到公開的開會日期"]],
   a:[["2026-08-28","議會專案報告：社宅輪候、高齡居住。","tp0828"]]},
   ntp:{m:[["社宅開工與視察","市長主持","社會住宅興建進度與招租政策。","ntpsc","2026-07-27（中和盛昌段開工）"],["行動治理座談","市長到各區","重劃區、社宅、道路工程的在地協調。","ntpzh","2026-08-03（中和）"]],
-  a:[["2026-07-27","主持中和盛昌段青年社宅開工：605戶，預計120年完工；新北社宅目標4.1萬戶。","ntpsc"],["2026-08-03","中和行動治理：交接清冊移交下任市長。","ntpzh"],["2026-11-30","出席新店公辦都更案出資人簽約典禮；會後表示已指示市府團隊準備交接給李四川。","ntp1130"],["2026-12-01","主持新北國際AI+智慧園區污水下水道BTO案開工典禮（林口）。","ntpai1201"],["2026-12-09","市政會議聽取工務局8年成果報告：騎樓整平149公里、改善瓶頸道路147處、52座特色公園；表示蘆社大橋已完成整體設計規劃，關渡新橋、淡北道路、新北大巨蛋待接續。","ntpmr1209"]]}},
+  a:[["2026-07-27","主持中和盛昌段青年社宅開工：605戶，預計120年完工；新北社宅目標4.1萬戶。","ntpsc"],["2026-08-03","中和行動治理：交接清冊移交下任市長。","ntpzh"],["2026-11-30","出席新店公辦都更案出資人簽約典禮；會後表示已指示市府團隊準備交接給李四川。","ntp1130"],["2026-12-01","主持新北國際AI+智慧園區污水下水道BTO案開工典禮（林口）。","ntpai1201"],["2026-12-09","市政會議聽取工務局8年成果報告：騎樓整平149公里、改善瓶頸道路147處、52座特色公園；表示蘆社大橋已完成整體設計規劃，關渡新橋、淡北道路、新北大巨蛋待接續。","ntpmr1209"],["2026-12-17","出席新店榮工廠都更案單元2拆除動工典禮，規劃興建新店第二運動中心。","ntprg1217"]]}},
  budget:{tp:{m:[["總預算案報告","議會・每年約8–9月","下年度總預算送議會並報告。","dz","2026-08-12"],["追加減預算報告","議會・視需要","年度中追加預算。","tplunch","2026-05-06"]],
   a:[["2026-05-06","報告115年度第一次追加減預算：債務餘額預計降至468億元。","tplunch"],["2026-08-12","報告116年度總預算：歲入2,382億、歲出2,389億。","tp0812"],["2026-10-27","議會通過116年度總預算，刪減5,600萬元。","tpbud"]]},
   ntp:{m:[["總預算案報告","議會・每年約8–9月","下年度總預算送議會並報告。","dz","2026-09-17"],["審查委員會","議員逐局處審查","市府局處首長列席。","ntpvod","2026-09-18 起"]],
@@ -903,6 +926,7 @@ Object.assign(L,{
  ntpdao1215:["風傳媒 2026-12-15：新北道安會報首度於安芯中心召開","https://www.storm.mg/article/11191234"],
  ntpmr1216:["中央社 2026-12-16：新北市政會議 捷運局專題報告","https://www.cna.com.tw/news/aloc/202612160122.aspx"],
  ntplunch1216:["中央社 2026-12-16：侯友宜回應營養午餐業者食安疑慮","https://www.cna.com.tw/news/aloc/202612160285.aspx"],
+ ntprg1217:["聯合報 2026-12-17：新店榮工廠都更單元2拆除動工","https://udn.com/news/story/7323/9945886"],
  ntpinsp1217:["自由時報 2026-12-17：綠營促新北檢討精神護理之家與午餐稽查","https://news.ltn.com.tw/news/NewTaipei/paper/1782629"]
 });
 Object.assign(TP,{
